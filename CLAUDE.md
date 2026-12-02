@@ -5,7 +5,7 @@ fin d'études, génie informatique, INSTA, présenté devant un jury.
 ## Stack : Python, Streamlit, Requests, Pandas, NumPy, SQLite, Plotly, scikit-learn,
 ReportLab, Pytest, Git/GitHub. Windows + VS Code. Exclus : PostgreSQL, FastAPI,
 application mobile native, cartographie avancée.
-## Sources de données : API JMP (OMS/UNICEF), Banque mondiale, portail ODD 6 ; import
+## Sources de données : API JMP (OMS/UNICEF), Banque mondiale, UN SDG API (ODD 6) ; import
 CSV, Excel, JSON.
 ## Règles fonctionnelles : interface fr/ar/en (modules/i18n) ; connexion st.login()
 (Google, Microsoft) ; PDF téléchargeable après analyse ; PDF jamais en arabe.
@@ -101,9 +101,8 @@ Optimiser les images : `.\.venv\Scripts\python.exe tools\optimize_images.py`
 
 ## État d'avancement
 - [x] Squelette du projet, thème centralisé, images optimisées, tests de base
-- [~] Étape 1 : client Banque mondiale fait (modules/services/worldbank.py) ; API des Nations unies
-      et sdg6data.org sondées (structures dans data/raw/sample_*.json, non versionné) ; clients à écrire ;
-      import CSV du JMP à écrire ; stockage SQLite à écrire
+- [~] Étape 1 : clients Banque mondiale et UN SDG API faits (modules/services/) ; sdg6data.org écarté ;
+      import CSV du JMP et stockage SQLite à faire
 - [~] Étape 2 : i18n et page d'accueil faits ; connexion st.login() à faire
 - [ ] Étape 3 : import CSV/Excel/JSON, nettoyage, indicateurs
 - [ ] Étape 4 : prévisions, graphiques Plotly

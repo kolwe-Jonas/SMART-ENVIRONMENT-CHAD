@@ -9,3 +9,4 @@
 | À documenter | Centraliser la palette de couleurs dans `config/theme.py` | Garder une source unique pour les couleurs |
 | À documenter | Durée prévue : 8 semaines | Durée prévue du projet |
 | 2026-12-02 | Données JMP obtenues via les indicateurs de la Banque mondiale + import CSV de washdata.org | Aucune API JMP publique identifiée |
+| 2026-12-02 | Source ODD 6 = UN SDG API ; sdg6data.org écarté | Les filtres de sdg6data.org ne fonctionnent pas (base complète de 1,4 million d'enregistrements) ; l'UN SDG API filtre par série et par pays |
