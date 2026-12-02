@@ -9,6 +9,8 @@ application mobile native, cartographie avancée.
 CSV, Excel, JSON.
 ## Règles fonctionnelles : interface fr/ar/en (modules/i18n) ; connexion st.login()
 (Google, Microsoft) ; PDF téléchargeable après analyse ; PDF jamais en arabe.
+Langue active : st.session_state['lang'] (fr, ar, en). Tout texte visible passe par
+modules.i18n.t(key, lang) ; les clés doivent exister dans fr.json, ar.json et en.json (test dans tests/test_i18n.py).
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
@@ -84,9 +86,12 @@ source citée.
 │       ├── illus_hygiene.png
 │       └── logo_symbole.png
 ├── tests/
+│   ├── test_app.py
+│   ├── test_i18n.py
 │   ├── test_smoke.py
 │   └── test_theme_consistency.py
 └── tools/
+    ├── inspect_samples.py
     └── optimize_images.py
 ```
 ## Commandes
@@ -96,10 +101,10 @@ Optimiser les images : `.\.venv\Scripts\python.exe tools\optimize_images.py`
 
 ## État d'avancement
 - [x] Squelette du projet, thème centralisé, images optimisées, tests de base
-- [ ] Étape 1 : Banque mondiale (API, indicateurs JMP), API ODD (UN SDG API, sdg6data.org) et
-      import CSV du JMP (washdata.org, pas d'API publique identifiée) ; premier jeu de données
-      réel pour le Tchad (modules/services/)
-- [ ] Étape 2 : page d'accueil et connexion st.login()
+- [~] Étape 1 : client Banque mondiale fait (modules/services/worldbank.py) ; API des Nations unies
+      et sdg6data.org sondées (structures dans data/raw/sample_*.json, non versionné) ; clients à écrire ;
+      import CSV du JMP à écrire ; stockage SQLite à écrire
+- [~] Étape 2 : i18n et page d'accueil faits ; connexion st.login() à faire
 - [ ] Étape 3 : import CSV/Excel/JSON, nettoyage, indicateurs
 - [ ] Étape 4 : prévisions, graphiques Plotly
 - [ ] Étape 5 : export PDF (français ou anglais), tests, rapport

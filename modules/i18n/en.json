@@ -1,3 +1,10 @@
 {
-  "app_title": "SMART ENVIRONMENT CHAD"
+  "app_title": "SMART ENVIRONMENT CHAD",
+  "home_tagline": "Tracking access to water, sanitation and hygiene in Chad",
+  "home_intro": "An open platform to collect, analyse and forecast the country's environmental data.",
+  "language_label": "Language",
+  "section_water": "Drinking water",
+  "section_sanitation": "Sanitation",
+  "section_hygiene": "Hygiene",
+  "footer_sources": "Sources: WHO/UNICEF JMP, World Bank, United Nations (SDG 6)"
 }

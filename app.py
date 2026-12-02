@@ -1,33 +1,53 @@
-import json
-from pathlib import Path
-
 import streamlit as st
 
-from config.theme import DARK_GREEN, GREEN, LIGHT_GRAY, WATER_BLUE, WHITE
+from modules.i18n import DEFAULT_LANG, SUPPORTED_LANGUAGES, is_rtl, t
+from modules.ui.images import set_background, show
 
-PROJECT_ROOT: Path = Path(__file__).resolve().parent
-TRANSLATIONS_PATH: Path = PROJECT_ROOT / "modules" / "i18n" / "fr.json"
-APP_TITLE: str = json.loads(TRANSLATIONS_PATH.read_text(encoding="utf-8"))["app_title"]
-FAVICON_PATH: Path = PROJECT_ROOT / "static" / "images" / "favicon.png"
+lang = st.session_state.get("lang", DEFAULT_LANG)
 
-st.set_page_config(page_title=APP_TITLE, page_icon=str(FAVICON_PATH))
-st.markdown(
-    f"""<style>
-    .stApp {{
-        background-color: {WHITE};
-        color: {DARK_GREEN};
-    }}
-    [data-testid="stSidebar"] {{
-        background-color: {LIGHT_GRAY};
-    }}
-    button[kind="primary"] {{
-        background-color: {GREEN};
-        border-color: {GREEN};
-    }}
-    a {{
-        color: {WATER_BLUE};
-    }}
-    </style>""",
-    unsafe_allow_html=True,
+st.set_page_config(
+    page_title=t("app_title", lang),
+    page_icon="static/images/favicon.png",
 )
-st.title(APP_TITLE)
+
+lang = st.sidebar.selectbox(
+    t("language_label", lang),
+    options=list(SUPPORTED_LANGUAGES),
+    format_func=SUPPORTED_LANGUAGES.get,
+    key="lang",
+)
+
+set_background("bg_accueil")
+
+if is_rtl(lang):
+    st.markdown(
+        """<style>
+        [data-testid="stMain"] {
+            direction: rtl;
+            text-align: right;
+        }
+        </style>""",
+        unsafe_allow_html=True,
+    )
+
+show("logo_symbole", width=100)
+st.title(t("app_title", lang))
+st.subheader(t("home_tagline", lang))
+st.write(t("home_intro", lang))
+
+water_column, sanitation_column, hygiene_column = st.columns(3)
+
+with water_column:
+    show("illus_eau", width=220)
+    st.subheader(t("section_water", lang))
+
+with sanitation_column:
+    show("illus_assainissement", width=220)
+    st.subheader(t("section_sanitation", lang))
+
+with hygiene_column:
+    show("illus_hygiene", width=220)
+    st.subheader(t("section_hygiene", lang))
+
+st.markdown("---")
+st.caption(t("footer_sources", lang))

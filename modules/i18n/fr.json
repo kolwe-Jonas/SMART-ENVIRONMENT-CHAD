@@ -1,3 +1,10 @@
 {
-  "app_title": "SMART ENVIRONMENT CHAD"
+  "app_title": "SMART ENVIRONMENT CHAD",
+  "home_tagline": "Suivre l'accès à l'eau, à l'assainissement et à l'hygiène au Tchad",
+  "home_intro": "Une plateforme ouverte pour collecter, analyser et prévoir les données environnementales du pays.",
+  "language_label": "Langue",
+  "section_water": "Eau potable",
+  "section_sanitation": "Assainissement",
+  "section_hygiene": "Hygiène",
+  "footer_sources": "Sources : JMP OMS/UNICEF, Banque mondiale, Nations unies (ODD 6)"
 }
