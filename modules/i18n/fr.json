@@ -6,5 +6,22 @@
   "section_water": "Eau potable",
   "section_sanitation": "Assainissement",
   "section_hygiene": "Hygiène",
-  "footer_sources": "Sources : JMP OMS/UNICEF, Banque mondiale, Nations unies (ODD 6)"
+  "footer_sources": "Sources : JMP OMS/UNICEF, Banque mondiale, Nations unies (ODD 6)",
+  "dashboard_title": "Tableau de bord",
+  "theme_label": "Thème",
+  "unit_percent_label": "% de la population",
+  "year_label": "Année",
+  "loc_national": "National",
+  "loc_urban": "Urbain",
+  "loc_rural": "Rural",
+  "ind_water_basic": "Eau potable : service de base au moins",
+  "ind_water_safe": "Eau potable gérée en toute sécurité",
+  "ind_sanitation_basic": "Assainissement : service de base au moins",
+  "ind_sanitation_safe": "Assainissement géré en toute sécurité",
+  "ind_hygiene_basic": "Lavage des mains : installation de base",
+  "ind_open_defecation": "Défécation à l'air libre",
+  "latest_year_caption": "Dernière année disponible : {year}",
+  "change_since_caption": "Évolution depuis {year} (en points de pourcentage)",
+  "estimates_note": "Estimations modélisées du JMP OMS/UNICEF (pas des mesures annuelles). Les sources ne fournissent pas d'intervalle d'incertitude.",
+  "data_missing": "Les données ne sont pas encore construites. Lancez tools/build_dataset.py."
 }

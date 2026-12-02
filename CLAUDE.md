@@ -11,6 +11,7 @@ CSV, Excel, JSON.
 (Google, Microsoft) ; PDF téléchargeable après analyse ; PDF jamais en arabe.
 Langue active : st.session_state['lang'] (fr, ar, en). Tout texte visible passe par
 modules.i18n.t(key, lang) ; les clés doivent exister dans fr.json, ar.json et en.json (test dans tests/test_i18n.py).
+Chaque page appelle modules.ui.layout.setup_page(title_key) en premier : elle configure la page, affiche le sélecteur de langue (clé de widget 'lang') et le CSS RTL.
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
@@ -60,7 +61,9 @@ source citée.
 │   ├── __init__.py
 │   ├── analysis/
 │   │   ├── __init__.py
-│   │   └── dataset.py
+│   │   ├── catalog.py
+│   │   ├── dataset.py
+│   │   └── quality.py
 │   ├── i18n/
 │   │   ├── __init__.py
 │   │   ├── ar.json
@@ -74,8 +77,11 @@ source citée.
 │   │   └── worldbank.py
 │   └── ui/
 │       ├── __init__.py
-│       └── images.py
-├── pages/.gitkeep
+│       ├── images.py
+│       └── layout.py
+├── pages/
+│   ├── 1_dashboard.py
+│   └── .gitkeep
 ├── pytest.ini
 ├── README.md
 ├── requirements.txt
@@ -93,8 +99,11 @@ source citée.
 │       └── logo_symbole.png
 ├── tests/
 │   ├── test_app.py
+│   ├── test_catalog.py
+│   ├── test_dashboard.py
 │   ├── test_dataset.py
 │   ├── test_i18n.py
+│   ├── test_quality.py
 │   ├── test_sdg.py
 │   ├── test_smoke.py
 │   ├── test_storage.py
@@ -105,18 +114,20 @@ source citée.
     ├── check_apis.py
     ├── check_sdg.py
     ├── inspect_samples.py
-    └── optimize_images.py
+    ├── optimize_images.py
+    └── validate_dataset.py
 ```
 ## Commandes
 Lancer l'application : `.\.venv\Scripts\streamlit.exe run app.py`
 Lancer les tests : `.\.venv\Scripts\pytest.exe`
 Reconstruire le jeu de données : `.\.venv\Scripts\python.exe tools\build_dataset.py`
+Contrôler la cohérence des données : `.\.venv\Scripts\python.exe tools\validate_dataset.py`
 Optimiser les images : `.\.venv\Scripts\python.exe tools\optimize_images.py`
 
 ## État d'avancement
 - [x] Squelette du projet, thème centralisé, images optimisées, tests de base
 - [x] Étape 1 : jeu de données unifié du Tchad (Banque mondiale + UN SDG API) en SQLite ; reconstruction : .\.venv\Scripts\python.exe tools\build_dataset.py
-- [~] Étape 2 : i18n et page d'accueil faits ; connexion st.login() à faire
+- [~] Étape 2 : i18n, page d'accueil et tableau de bord (séries historiques) faits ; connexion st.login() à faire
 - [ ] Étape 3 : import CSV/Excel/JSON, nettoyage, indicateurs
-- [ ] Étape 4 : prévisions, graphiques Plotly
+- [~] Étape 4 : graphiques Plotly historiques faits (pages/1_dashboard.py) ; prévisions à faire
 - [ ] Étape 5 : export PDF (français ou anglais), tests, rapport

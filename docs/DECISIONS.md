@@ -13,3 +13,5 @@
 | 2026-12-02 | Jeu de données unifié = Banque mondiale + UN SDG API, stocké en SQLite (data/processed/smart_environment.db) | Les deux sources servent les mêmes estimations JMP avec des couvertures complémentaires ; reconstruction par une commande |
 | 2026-12-02 | Pas d'import CSV du JMP pour la base de données | Les deux API fournissent déjà les estimations JMP nationales, urbaines et rurales |
 | 2026-12-02 | Tolérance de fusion des sources = 0.001 point de pourcentage | Les écarts observés (≤ 0.000002) sont de l'arrondi ; un écart plus grand doit bloquer la construction |
+| 2026-12-02 | Contrôles de cohérence du jeu de données (valeurs entre 0 et 100, national entre urbain et rural, "sûr" inférieur ou égal à "de base") lancés par tools/validate_dataset.py | Les sources ne fournissent pas d'intervalle d'incertitude ; ces contrôles détectent les erreurs de traitement |
+| 2026-12-02 | Navigation par le dossier pages/ ; libellés du menu latéral non traduits pour l'instant | Solution la plus simple ; à remplacer par st.navigation lors de la finition du design |

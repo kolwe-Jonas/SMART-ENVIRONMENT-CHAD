@@ -1,34 +1,12 @@
 import streamlit as st
 
-from modules.i18n import DEFAULT_LANG, SUPPORTED_LANGUAGES, is_rtl, t
+from modules.i18n import t
 from modules.ui.images import set_background, show
+from modules.ui.layout import setup_page
 
-lang = st.session_state.get("lang", DEFAULT_LANG)
-
-st.set_page_config(
-    page_title=t("app_title", lang),
-    page_icon="static/images/favicon.png",
-)
-
-lang = st.sidebar.selectbox(
-    t("language_label", lang),
-    options=list(SUPPORTED_LANGUAGES),
-    format_func=SUPPORTED_LANGUAGES.get,
-    key="lang",
-)
+lang = setup_page("app_title")
 
 set_background("bg_accueil")
-
-if is_rtl(lang):
-    st.markdown(
-        """<style>
-        [data-testid="stMain"] {
-            direction: rtl;
-            text-align: right;
-        }
-        </style>""",
-        unsafe_allow_html=True,
-    )
 
 show("logo_symbole", width=100)
 st.title(t("app_title", lang))

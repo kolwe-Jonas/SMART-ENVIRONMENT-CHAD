@@ -6,5 +6,22 @@
   "section_water": "Drinking water",
   "section_sanitation": "Sanitation",
   "section_hygiene": "Hygiene",
-  "footer_sources": "Sources: WHO/UNICEF JMP, World Bank, United Nations (SDG 6)"
+  "footer_sources": "Sources: WHO/UNICEF JMP, World Bank, United Nations (SDG 6)",
+  "dashboard_title": "Dashboard",
+  "theme_label": "Theme",
+  "unit_percent_label": "% of population",
+  "year_label": "Year",
+  "loc_national": "National",
+  "loc_urban": "Urban",
+  "loc_rural": "Rural",
+  "ind_water_basic": "Drinking water: at least basic service",
+  "ind_water_safe": "Safely managed drinking water",
+  "ind_sanitation_basic": "Sanitation: at least basic service",
+  "ind_sanitation_safe": "Safely managed sanitation",
+  "ind_hygiene_basic": "Basic handwashing facilities",
+  "ind_open_defecation": "Open defecation",
+  "latest_year_caption": "Latest available year: {year}",
+  "change_since_caption": "Change since {year} (percentage points)",
+  "estimates_note": "Modelled WHO/UNICEF JMP estimates (not annual measurements). The sources provide no uncertainty interval.",
+  "data_missing": "The data has not been built yet. Run tools/build_dataset.py."
 }

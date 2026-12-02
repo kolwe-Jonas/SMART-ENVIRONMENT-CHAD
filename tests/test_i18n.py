@@ -24,3 +24,12 @@ def test_is_rtl() -> None:
     assert is_rtl("ar")
     assert not is_rtl("fr")
     assert not is_rtl("en")
+
+
+def test_every_catalog_indicator_has_a_translation() -> None:
+    from modules.analysis.catalog import THEMES
+
+    reference = _keys("fr")
+    for indicators in THEMES.values():
+        for indicator in indicators:
+            assert f"ind_{indicator}" in reference
