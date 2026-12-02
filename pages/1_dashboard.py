@@ -1,16 +1,23 @@
 """Historical WASH dashboard."""
 from __future__ import annotations
 
+import sqlite3
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import requests
 import streamlit as st
 
 from config.theme import COLORWAY
 from modules.analysis.catalog import HORIZON_YEAR, LOCATIONS, TARGETS, THEMES
+from modules.analysis.bootstrap import ensure_dataset
+from modules.analysis.dataset import DatasetError
 from modules.analysis.forecast import ForecastError, forecast_trend, scenario_range
 from modules.i18n import t
+from modules.services.sdg import SdgApiError
 from modules.services import storage
+from modules.services.worldbank import WorldBankError
 from modules.ui.images import set_background, show
 from modules.ui.layout import setup_page
 
@@ -29,15 +36,34 @@ st.title(t("dashboard_title", lang))
 
 
 @st.cache_data
-def load_data() -> pd.DataFrame:
+def load_data(db_mtime: float) -> pd.DataFrame:
     """Load the unified dataset from SQLite."""
     return storage.load_observations()
 
 
+def _db_mtime() -> float:
+    """Return the database modification time, or zero when it is missing."""
+    if storage.DEFAULT_DB_PATH.exists():
+        return storage.DEFAULT_DB_PATH.stat().st_mtime
+    return 0.0
+
+
 try:
-    data = load_data()
-except FileNotFoundError:
-    st.warning(t("data_missing", lang))
+    if not storage.DEFAULT_DB_PATH.exists():
+        with st.spinner(t("data_building", lang)):
+            ensure_dataset()
+    data = load_data(_db_mtime())
+except (
+    requests.RequestException,
+    SdgApiError,
+    WorldBankError,
+    DatasetError,
+    sqlite3.Error,
+    OSError,
+    ValueError,
+    KeyError,
+):
+    st.error(t("data_unavailable", lang))
     st.stop()
 
 theme_labels = {theme: t(f"section_{theme}", lang) for theme in THEMES}
@@ -92,7 +118,7 @@ for indicator in THEMES[selected_theme]:
     figure.update_xaxes(title_text=t("year_label", lang))
     figure.update_yaxes(range=[0, 100], title_text=t("unit_percent_label", lang))
     figure.update_layout(legend_title_text="")
-    st.plotly_chart(figure, use_container_width=True)
+    st.plotly_chart(figure, width="stretch")
 
     if not st.toggle(t("projection_toggle", lang), key=f"proj_{indicator}"):
         continue
@@ -151,8 +177,8 @@ for indicator in THEMES[selected_theme]:
             x=location_series["year"],
             y=location_series["value"],
             mode="markers+lines",
-            line={"color": COLORWAY[1]},
-            marker={"color": COLORWAY[1]},
+            line={"color": COLORWAY[0]},
+            marker={"color": COLORWAY[0]},
             name=t("legend_observed", lang),
             legendrank=1,
         )
@@ -170,9 +196,18 @@ for indicator in THEMES[selected_theme]:
     projection_figure.update_xaxes(title_text=t("year_label", lang))
     projection_figure.update_yaxes(range=[0, 100], title_text=t("unit_percent_label", lang))
     projection_figure.update_layout(legend_title_text="")
-    st.plotly_chart(projection_figure, use_container_width=True)
+    st.plotly_chart(projection_figure, width="stretch")
 
     projected_value = float(trend.frame.iloc[-1]["fitted"])
+    st.caption(
+        t(
+            "projection_fit_info",
+            lang,
+            start=trend.window_start,
+            end=trend.window_end,
+            slope=f"{trend.slope:+.2f}",
+        )
+    )
     st.metric(
         label=t("projection_value", lang, year=HORIZON_YEAR),
         value=f"{projected_value:.1f}%",
@@ -190,6 +225,8 @@ for indicator in THEMES[selected_theme]:
     target = TARGETS[indicator]
     gap = abs(target - projected_value)
     st.caption(t("projection_gap", lang, target=f"{target:.0f}", gap=f"{gap:.1f}"))
+    if projected_value <= 1e-9 or projected_value >= 100 - 1e-9:
+        st.caption(t("projection_clipped", lang, year=HORIZON_YEAR))
     st.caption(t("projection_note", lang))
 
 st.caption(t("estimates_note", lang))

@@ -1,7 +1,13 @@
 """Offline AppTest smoke tests for the dashboard languages."""
 from pathlib import Path
 
+import pytest
 from streamlit.testing.v1 import AppTest
+
+
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch):
+    monkeypatch.setattr("modules.analysis.bootstrap.ensure_dataset", lambda *args, **kwargs: False)
 
 
 def test_dashboard_runs_in_all_languages() -> None:

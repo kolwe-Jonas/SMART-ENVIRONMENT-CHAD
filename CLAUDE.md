@@ -13,6 +13,7 @@ Langue active : st.session_state['lang'] (fr, ar, en). Tout texte visible passe 
 modules.i18n.t(key, lang) ; les clés doivent exister dans fr.json, ar.json et en.json (test dans tests/test_i18n.py).
 Chaque page appelle modules.ui.layout.setup_page(title_key) en premier : elle configure la page, affiche le sélecteur de langue (clé de widget 'lang') et le CSS RTL.
 Projection : modules/analysis/forecast.py. Toujours présentée comme projection de tendance, jamais comme prédiction ; afficher t('projection_note') à côté. L'intervalle de prédiction sous-estime l'incertitude réelle (valeurs JMP déjà lissées par un modèle).
+Les pages qui lisent les données appellent ensure_dataset() si la base est absente ; les tests ne doivent jamais utiliser le réseau (fixture _no_network, ou mock des fonctions fetch_all).
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
@@ -62,6 +63,7 @@ source citée.
 │   ├── __init__.py
 │   ├── analysis/
 │   │   ├── __init__.py
+│   │   ├── bootstrap.py
 │   │   ├── catalog.py
 │   │   ├── dataset.py
 │   │   ├── forecast.py
@@ -101,6 +103,7 @@ source citée.
 │       └── logo_symbole.png
 ├── tests/
 │   ├── test_app.py
+│   ├── test_bootstrap.py
 │   ├── test_catalog.py
 │   ├── test_dashboard.py
 │   ├── test_dataset.py

@@ -34,5 +34,9 @@
   "projection_unavailable": "Not enough points to project this series.",
   "legend_observed": "Observed",
   "legend_projection": "Projection",
-  "projection_note": "Projection of the recent linear trend, not a forecast. The 95% interval only measures the fit of the line: JMP values are already smoothed by a model, so it understates the real uncertainty. The range across fitting periods is a complementary indicator. Reference values (100% or 0%) are benchmarks, not forecasts."
+  "projection_note": "Projection of the recent linear trend, not a forecast. The 95% interval only measures the fit of the line: JMP values are already smoothed by a model, so it understates the real uncertainty. The range across fitting periods is a complementary indicator. Reference values (100% or 0%) are benchmarks, not forecasts.",
+  "projection_fit_info": "Line fitted on {start}–{end}: {slope} points per year",
+  "projection_clipped": "The linear trend reaches the limit (0% or 100%) by {year}: the value is capped, and the real trend would not stay linear near that limit.",
+  "data_building": "Building the data from the sources (first use)…",
+  "data_unavailable": "Unable to build the data right now (sources unreachable). Please try again later."
 }

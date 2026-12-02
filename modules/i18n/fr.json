@@ -34,5 +34,9 @@
   "projection_unavailable": "Pas assez de points pour projeter cette série.",
   "legend_observed": "Observé",
   "legend_projection": "Projection",
-  "projection_note": "Projection de la tendance linéaire récente, pas une prédiction. L'intervalle à 95 % ne mesure que l'ajustement de la droite : les valeurs du JMP sont déjà lissées par un modèle, il sous-estime donc l'incertitude réelle. La fourchette entre périodes d'ajustement est un indicateur complémentaire. Les valeurs de référence (100 % ou 0 %) sont des repères, pas des prévisions."
+  "projection_note": "Projection de la tendance linéaire récente, pas une prédiction. L'intervalle à 95 % ne mesure que l'ajustement de la droite : les valeurs du JMP sont déjà lissées par un modèle, il sous-estime donc l'incertitude réelle. La fourchette entre périodes d'ajustement est un indicateur complémentaire. Les valeurs de référence (100 % ou 0 %) sont des repères, pas des prévisions.",
+  "projection_fit_info": "Droite ajustée sur {start}–{end} : {slope} points par an",
+  "projection_clipped": "La tendance linéaire atteint la limite (0 % ou 100 %) d'ici {year} : la valeur est plafonnée, et la tendance réelle ne resterait pas linéaire près de cette limite.",
+  "data_building": "Construction des données à partir des sources (première utilisation)…",
+  "data_unavailable": "Impossible de construire les données pour le moment (sources inaccessibles). Réessayez plus tard."
 }
