@@ -8,3 +8,4 @@
 | À documenter | La version téléphone est le web responsive | Utiliser une interface web adaptée au téléphone |
 | À documenter | Centraliser la palette de couleurs dans `config/theme.py` | Garder une source unique pour les couleurs |
 | À documenter | Durée prévue : 8 semaines | Durée prévue du projet |
+| 2026-12-02 | Données JMP obtenues via les indicateurs de la Banque mondiale + import CSV de washdata.org | Aucune API JMP publique identifiée |

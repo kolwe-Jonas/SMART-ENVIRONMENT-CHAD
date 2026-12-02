@@ -89,9 +89,6 @@ source citée.
 └── tools/
     └── optimize_images.py
 ```
-## État d'avancement : [ ] Étape 1 : tester les trois API et constituer un premier
-jeu de données réel pour le Tchad.
-
 ## Commandes
 Lancer l'application : `.\.venv\Scripts\streamlit.exe run app.py`
 Lancer les tests : `.\.venv\Scripts\pytest.exe`
@@ -99,8 +96,9 @@ Optimiser les images : `.\.venv\Scripts\python.exe tools\optimize_images.py`
 
 ## État d'avancement
 - [x] Squelette du projet, thème centralisé, images optimisées, tests de base
-- [ ] Étape 1 : tester les trois API (JMP, Banque mondiale, ODD 6) et constituer un
-      premier jeu de données réel pour le Tchad (modules/services/)
+- [ ] Étape 1 : Banque mondiale (API, indicateurs JMP), API ODD (UN SDG API, sdg6data.org) et
+      import CSV du JMP (washdata.org, pas d'API publique identifiée) ; premier jeu de données
+      réel pour le Tchad (modules/services/)
 - [ ] Étape 2 : page d'accueil et connexion st.login()
 - [ ] Étape 3 : import CSV/Excel/JSON, nettoyage, indicateurs
 - [ ] Étape 4 : prévisions, graphiques Plotly
