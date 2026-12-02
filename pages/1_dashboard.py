@@ -3,21 +3,29 @@ from __future__ import annotations
 
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 
 from config.theme import COLORWAY
-from modules.analysis.catalog import LOCATIONS, THEMES
+from modules.analysis.catalog import HORIZON_YEAR, LOCATIONS, TARGETS, THEMES
+from modules.analysis.forecast import ForecastError, forecast_trend, scenario_range
 from modules.i18n import t
 from modules.services import storage
 from modules.ui.images import set_background, show
 from modules.ui.layout import setup_page
 
+
+def _rgba(hex_color: str, alpha: float) -> str:
+    """Convert a theme hex color to an rgba string."""
+    color = hex_color.lstrip("#")
+    red, green, blue = (int(color[index : index + 2], 16) for index in (0, 2, 4))
+    return f"rgba({red}, {green}, {blue}, {alpha})"
+
+
 lang = setup_page("dashboard_title")
 set_background("bg_accueil")
 show("logo_symbole", width=100)
 st.title(t("dashboard_title", lang))
-st.subheader(t("home_tagline", lang))
-st.write(t("home_intro", lang))
 
 
 @st.cache_data
@@ -85,6 +93,104 @@ for indicator in THEMES[selected_theme]:
     figure.update_yaxes(range=[0, 100], title_text=t("unit_percent_label", lang))
     figure.update_layout(legend_title_text="")
     st.plotly_chart(figure, use_container_width=True)
+
+    if not st.toggle(t("projection_toggle", lang), key=f"proj_{indicator}"):
+        continue
+
+    available_locations = [location for location in LOCATIONS if location in set(series["location"])]
+    if not available_locations:
+        st.info(t("projection_unavailable", lang))
+        continue
+    location_labels = {location: t(f"loc_{location}", lang) for location in available_locations}
+    default_location_index = available_locations.index("national") if "national" in available_locations else 0
+    projection_location = st.selectbox(
+        t("projection_location_label", lang),
+        options=available_locations,
+        index=default_location_index,
+        format_func=location_labels.get,
+        key=f"proj_loc_{indicator}",
+    )
+    location_series = series.loc[
+        series["location"] == projection_location, ["year", "value"]
+    ].sort_values("year")
+    try:
+        trend = forecast_trend(location_series, HORIZON_YEAR)
+        scenarios = scenario_range(location_series, HORIZON_YEAR)
+    except ForecastError:
+        st.info(t("projection_unavailable", lang))
+        continue
+
+    st.subheader(t("projection_title", lang, year=HORIZON_YEAR))
+    projection_frame = trend.frame[trend.frame["year"] >= trend.window_end]
+    band_color = _rgba(COLORWAY[0], 0.18)
+    projection_figure = go.Figure()
+    projection_figure.add_trace(
+        go.Scatter(
+            x=projection_frame["year"],
+            y=projection_frame["upper"],
+            mode="lines",
+            line={"color": band_color, "width": 0},
+            showlegend=False,
+            hoverinfo="skip",
+        )
+    )
+    projection_figure.add_trace(
+        go.Scatter(
+            x=projection_frame["year"],
+            y=projection_frame["lower"],
+            mode="lines",
+            line={"color": band_color, "width": 0},
+            fill="tonexty",
+            fillcolor=band_color,
+            name=t("projection_interval_label", lang),
+            legendrank=3,
+        )
+    )
+    projection_figure.add_trace(
+        go.Scatter(
+            x=location_series["year"],
+            y=location_series["value"],
+            mode="markers+lines",
+            line={"color": COLORWAY[1]},
+            marker={"color": COLORWAY[1]},
+            name=t("legend_observed", lang),
+            legendrank=1,
+        )
+    )
+    projection_figure.add_trace(
+        go.Scatter(
+            x=projection_frame["year"],
+            y=projection_frame["fitted"],
+            mode="lines",
+            line={"color": COLORWAY[0], "dash": "dash"},
+            name=t("legend_projection", lang),
+            legendrank=2,
+        )
+    )
+    projection_figure.update_xaxes(title_text=t("year_label", lang))
+    projection_figure.update_yaxes(range=[0, 100], title_text=t("unit_percent_label", lang))
+    projection_figure.update_layout(legend_title_text="")
+    st.plotly_chart(projection_figure, use_container_width=True)
+
+    projected_value = float(trend.frame.iloc[-1]["fitted"])
+    st.metric(
+        label=t("projection_value", lang, year=HORIZON_YEAR),
+        value=f"{projected_value:.1f}%",
+    )
+    scenario_low = float(scenarios["value"].min())
+    scenario_high = float(scenarios["value"].max())
+    st.caption(
+        t(
+            "projection_scenarios",
+            lang,
+            low=f"{scenario_low:.1f}%",
+            high=f"{scenario_high:.1f}%",
+        )
+    )
+    target = TARGETS[indicator]
+    gap = abs(target - projected_value)
+    st.caption(t("projection_gap", lang, target=f"{target:.0f}", gap=f"{gap:.1f}"))
+    st.caption(t("projection_note", lang))
 
 st.caption(t("estimates_note", lang))
 st.caption(t("footer_sources", lang))

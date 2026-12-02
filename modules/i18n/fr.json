@@ -23,5 +23,16 @@
   "latest_year_caption": "Dernière année disponible : {year}",
   "change_since_caption": "Évolution depuis {year} (en points de pourcentage)",
   "estimates_note": "Estimations modélisées du JMP OMS/UNICEF (pas des mesures annuelles). Les sources ne fournissent pas d'intervalle d'incertitude.",
-  "data_missing": "Les données ne sont pas encore construites. Lancez tools/build_dataset.py."
+  "data_missing": "Les données ne sont pas encore construites. Lancez tools/build_dataset.py.",
+  "projection_toggle": "Afficher la projection de tendance",
+  "projection_title": "Projection de tendance jusqu'en {year}",
+  "projection_location_label": "Lieu",
+  "projection_value": "Valeur projetée en {year}",
+  "projection_scenarios": "Fourchette selon la période d'ajustement (8, 12 et 16 ans) : de {low} à {high}",
+  "projection_gap": "Écart à la valeur de référence de {target} % : {gap} points",
+  "projection_interval_label": "Intervalle de prédiction à 95 %",
+  "projection_unavailable": "Pas assez de points pour projeter cette série.",
+  "legend_observed": "Observé",
+  "legend_projection": "Projection",
+  "projection_note": "Projection de la tendance linéaire récente, pas une prédiction. L'intervalle à 95 % ne mesure que l'ajustement de la droite : les valeurs du JMP sont déjà lissées par un modèle, il sous-estime donc l'incertitude réelle. La fourchette entre périodes d'ajustement est un indicateur complémentaire. Les valeurs de référence (100 % ou 0 %) sont des repères, pas des prévisions."
 }

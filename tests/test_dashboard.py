@@ -11,3 +11,13 @@ def test_dashboard_runs_in_all_languages() -> None:
         app.session_state["lang"] = lang
         app.run()
         assert not app.exception
+
+
+def test_dashboard_projection_runs() -> None:
+    script_path = Path(__file__).resolve().parents[1] / "pages" / "1_dashboard.py"
+    app = AppTest.from_file(script_path, default_timeout=20)
+    app.session_state["lang"] = "fr"
+    app.session_state["proj_water_basic"] = True
+    app.session_state["proj_water_safe"] = True
+    app.run()
+    assert not app.exception

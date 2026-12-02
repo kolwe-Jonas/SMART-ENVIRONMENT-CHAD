@@ -23,5 +23,16 @@
   "latest_year_caption": "Latest available year: {year}",
   "change_since_caption": "Change since {year} (percentage points)",
   "estimates_note": "Modelled WHO/UNICEF JMP estimates (not annual measurements). The sources provide no uncertainty interval.",
-  "data_missing": "The data has not been built yet. Run tools/build_dataset.py."
+  "data_missing": "The data has not been built yet. Run tools/build_dataset.py.",
+  "projection_toggle": "Show trend projection",
+  "projection_title": "Trend projection to {year}",
+  "projection_location_label": "Location",
+  "projection_value": "Projected value in {year}",
+  "projection_scenarios": "Range across fitting periods (8, 12 and 16 years): {low} to {high}",
+  "projection_gap": "Gap to the {target}% reference value: {gap} points",
+  "projection_interval_label": "95% prediction interval",
+  "projection_unavailable": "Not enough points to project this series.",
+  "legend_observed": "Observed",
+  "legend_projection": "Projection",
+  "projection_note": "Projection of the recent linear trend, not a forecast. The 95% interval only measures the fit of the line: JMP values are already smoothed by a model, so it understates the real uncertainty. The range across fitting periods is a complementary indicator. Reference values (100% or 0%) are benchmarks, not forecasts."
 }
