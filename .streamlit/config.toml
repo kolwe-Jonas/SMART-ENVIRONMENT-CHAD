@@ -1,0 +1,14 @@
+[server]
+# Limite des fichiers importes, en Mo
+maxUploadSize = 10
+# Necessaire pour afficher les images du dossier static/
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#22C55E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#14532D"

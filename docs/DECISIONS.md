@@ -1,0 +1,10 @@
+# Décisions
+
+| Date | Décision | Raison |
+|---|---|---|
+| À documenter | Utiliser `st.login()` natif de Streamlit (Google, Microsoft), sans mot de passe stocké | Éviter de stocker des mots de passe dans le projet |
+| À documenter | Interface en français, arabe et anglais ; PDF en français ou en anglais, jamais en arabe | Prendre en charge les trois langues tout en excluant l'arabe des PDF |
+| À documenter | Exclure PostgreSQL, FastAPI, application mobile native et cartographie avancée | Respecter le périmètre défini |
+| À documenter | La version téléphone est le web responsive | Utiliser une interface web adaptée au téléphone |
+| À documenter | Centraliser la palette de couleurs dans `config/theme.py` | Garder une source unique pour les couleurs |
+| À documenter | Durée prévue : 8 semaines | Durée prévue du projet |

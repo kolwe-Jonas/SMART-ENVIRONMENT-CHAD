@@ -1,0 +1,14 @@
+streamlit[auth]
+requests
+pandas
+numpy
+openpyxl
+plotly
+kaleido
+scikit-learn
+reportlab
+pytest
+bandit
+pip-audit
+detect-secrets
+ruff

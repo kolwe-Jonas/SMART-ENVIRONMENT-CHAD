@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lancer l'application",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "streamlit", "run", "app.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "pytest"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Securite : bandit",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "bandit", "-r", "modules", "app.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Securite : pip-audit",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "pip_audit"],
+      "problemMatcher": []
+    }
+  ]
+}
