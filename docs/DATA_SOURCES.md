@@ -30,3 +30,16 @@ sdg6data.org : écarté. Testé : le paramètre country=TCD et le code d'indicat
 Endpoint : à documenter après test  
 Indicateurs : à documenter  
 Limites : à documenter
+
+## Jeu de données unifié
+
+Construit par tools/build_dataset.py (modules/analysis/dataset.py), stocké dans
+data/processed/smart_environment.db (table observations) et data/processed/wash_chad.csv, non versionnés.
+Colonnes : indicator, location (national/urban/rural), year, value, unit (percent), nature (estimated), sources.
+Indicateurs : water_basic, water_safe, sanitation_basic, sanitation_safe, hygiene_basic, open_defecation.
+Les deux sources (Banque mondiale, UN SDG API) donnent des valeurs égales à l'arrondi près sur les années
+communes : écart maximal observé de 0.000002 point de pourcentage (hygiene_basic, urbain). C'est la même donnée JMP
+servie deux fois, pas une confirmation indépendante. Tolérance de fusion : 0.001 point de pourcentage ; au-delà,
+build_dataset lève une DatasetError au lieu de choisir. En cas de fusion, la valeur de la Banque mondiale est conservée.
+Toutes les valeurs sont des estimations modélisées (Nature = E), uniquement au niveau national, urbain et rural ;
+pas de données sous-nationales.

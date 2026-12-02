@@ -10,3 +10,6 @@
 | À documenter | Durée prévue : 8 semaines | Durée prévue du projet |
 | 2026-12-02 | Données JMP obtenues via les indicateurs de la Banque mondiale + import CSV de washdata.org | Aucune API JMP publique identifiée |
 | 2026-12-02 | Source ODD 6 = UN SDG API ; sdg6data.org écarté | Les filtres de sdg6data.org ne fonctionnent pas (base complète de 1,4 million d'enregistrements) ; l'UN SDG API filtre par série et par pays |
+| 2026-12-02 | Jeu de données unifié = Banque mondiale + UN SDG API, stocké en SQLite (data/processed/smart_environment.db) | Les deux sources servent les mêmes estimations JMP avec des couvertures complémentaires ; reconstruction par une commande |
+| 2026-12-02 | Pas d'import CSV du JMP pour la base de données | Les deux API fournissent déjà les estimations JMP nationales, urbaines et rurales |
+| 2026-12-02 | Tolérance de fusion des sources = 0.001 point de pourcentage | Les écarts observés (≤ 0.000002) sont de l'arrondi ; un écart plus grand doit bloquer la construction |

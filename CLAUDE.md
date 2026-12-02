@@ -5,7 +5,7 @@ fin d'études, génie informatique, INSTA, présenté devant un jury.
 ## Stack : Python, Streamlit, Requests, Pandas, NumPy, SQLite, Plotly, scikit-learn,
 ReportLab, Pytest, Git/GitHub. Windows + VS Code. Exclus : PostgreSQL, FastAPI,
 application mobile native, cartographie avancée.
-## Sources de données : API JMP (OMS/UNICEF), Banque mondiale, UN SDG API (ODD 6) ; import
+## Sources de données : JMP (OMS/UNICEF) via la Banque mondiale et l'UN SDG API ; import
 CSV, Excel, JSON.
 ## Règles fonctionnelles : interface fr/ar/en (modules/i18n) ; connexion st.login()
 (Google, Microsoft) ; PDF téléchargeable après analyse ; PDF jamais en arabe.
@@ -58,14 +58,20 @@ source citée.
 ├── models/.gitkeep
 ├── modules/
 │   ├── __init__.py
-│   ├── analysis/__init__.py
+│   ├── analysis/
+│   │   ├── __init__.py
+│   │   └── dataset.py
 │   ├── i18n/
 │   │   ├── __init__.py
 │   │   ├── ar.json
 │   │   ├── en.json
 │   │   └── fr.json
 │   ├── reports/__init__.py
-│   ├── services/__init__.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── sdg.py
+│   │   ├── storage.py
+│   │   └── worldbank.py
 │   └── ui/
 │       ├── __init__.py
 │       └── images.py
@@ -87,22 +93,29 @@ source citée.
 │       └── logo_symbole.png
 ├── tests/
 │   ├── test_app.py
+│   ├── test_dataset.py
 │   ├── test_i18n.py
+│   ├── test_sdg.py
 │   ├── test_smoke.py
-│   └── test_theme_consistency.py
+│   ├── test_storage.py
+│   ├── test_theme_consistency.py
+│   └── test_worldbank.py
 └── tools/
+    ├── build_dataset.py
+    ├── check_apis.py
+    ├── check_sdg.py
     ├── inspect_samples.py
     └── optimize_images.py
 ```
 ## Commandes
 Lancer l'application : `.\.venv\Scripts\streamlit.exe run app.py`
 Lancer les tests : `.\.venv\Scripts\pytest.exe`
+Reconstruire le jeu de données : `.\.venv\Scripts\python.exe tools\build_dataset.py`
 Optimiser les images : `.\.venv\Scripts\python.exe tools\optimize_images.py`
 
 ## État d'avancement
 - [x] Squelette du projet, thème centralisé, images optimisées, tests de base
-- [~] Étape 1 : clients Banque mondiale et UN SDG API faits (modules/services/) ; sdg6data.org écarté ;
-      import CSV du JMP et stockage SQLite à faire
+- [x] Étape 1 : jeu de données unifié du Tchad (Banque mondiale + UN SDG API) en SQLite ; reconstruction : .\.venv\Scripts\python.exe tools\build_dataset.py
 - [~] Étape 2 : i18n et page d'accueil faits ; connexion st.login() à faire
 - [ ] Étape 3 : import CSV/Excel/JSON, nettoyage, indicateurs
 - [ ] Étape 4 : prévisions, graphiques Plotly

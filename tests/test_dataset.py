@@ -43,3 +43,13 @@ def test_non_global_reporting_types_are_ignored():
     sdg = _sdg([("water_safe", 2020, 5.0, "ALLAREA", "N")])
     result = dataset.build_dataset(wb, sdg)
     assert set(result["indicator"]) == {"water_basic"}
+
+
+def test_rounding_noise_below_tolerance_is_merged():
+    wb = _wb([("hygiene_basic_urban", 2020, 34.5)])
+    sdg = _sdg([("hygiene_basic", 2020, 34.500002, "URBAN", "G")])
+    result = dataset.build_dataset(wb, sdg)
+    assert len(result) == 1
+    row = result.iloc[0]
+    assert (row["indicator"], row["location"], row["year"]) == ("hygiene_basic", "urban", 2020)
+    assert row["value"] == 34.5

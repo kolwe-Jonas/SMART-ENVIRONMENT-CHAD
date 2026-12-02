@@ -48,8 +48,10 @@ def _from_sdg(sdg_frame: pd.DataFrame) -> pd.DataFrame:
     return frame[KEY_COLUMNS + ["value", "source"]]
 
 
-def build_dataset(wb: pd.DataFrame, sdg_frame: pd.DataFrame, tolerance: float = 1e-6) -> pd.DataFrame:
-    """Merge both sources into one table; raise DatasetError if they disagree beyond tolerance."""
+def build_dataset(wb: pd.DataFrame, sdg_frame: pd.DataFrame, tolerance: float = 1e-3) -> pd.DataFrame:
+    """Merge both sources into one table. Values of the same observation that differ by at most
+    `tolerance` percentage points (rounding noise) are merged, keeping the World Bank value;
+    a larger difference raises DatasetError."""
     combined = pd.concat([_from_world_bank(wb), _from_sdg(sdg_frame)], ignore_index=True)
     grouped = combined.groupby(KEY_COLUMNS, as_index=False).agg(
         value=("value", "first"),
