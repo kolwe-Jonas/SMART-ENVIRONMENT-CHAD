@@ -12,3 +12,4 @@ bandit
 pip-audit
 detect-secrets
 ruff
+defusedxml

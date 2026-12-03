@@ -1,5 +1,7 @@
 """Tests for the user-file importer (fictional data)."""
+import io
 import json
+import zipfile
 
 import pandas as pd
 import pytest
@@ -106,3 +108,28 @@ def test_every_error_code_and_summary_column_has_a_translation():
         assert f"import_error_{code}" in keys
     for column in importer.SUMMARY_COLUMNS:
         assert f"col_{column}" in keys
+
+
+def test_numeric_like_columns_accepts_decimal_commas_and_skips_text():
+    table = pd.DataFrame(
+        {"region": ["A", "B", "C"], "v1": ["1,5", "2", "x"], "v2": ["a", "b", "1"], "v3": [1.0, 2.0, None]}
+    )
+    assert importer.numeric_like_columns(table) == ["v1", "v3"]
+    assert importer.numeric_like_columns(table, exclude=["v1"]) == ["v3"]
+
+
+def test_xlsx_zip_bomb_is_rejected_before_parsing():
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("xl/big.xml", b"0" * (importer.MAX_UNCOMPRESSED_BYTES + 1))
+    assert len(buffer.getvalue()) < importer.MAX_BYTES
+    with pytest.raises(importer.ImportDataError) as error:
+        importer.read_table(buffer.getvalue(), "bomb.xlsx")
+    assert error.value.code == "too_large"
+
+
+def test_too_many_rows_is_rejected():
+    content = ("year,v\n" + "2020,1\n" * (importer.MAX_ROWS + 1)).encode()
+    with pytest.raises(importer.ImportDataError) as error:
+        importer.read_table(content, "big.csv")
+    assert error.value.code == "too_many_rows"

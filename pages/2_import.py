@@ -7,7 +7,8 @@ import streamlit as st
 
 from config.theme import COLORWAY
 from modules.analysis import importer
-from modules.i18n import t
+from modules.i18n import SUPPORTED_LANGUAGES, t
+from modules.reports import pdf
 from modules.ui.images import set_background, show
 from modules.ui.layout import setup_page
 
@@ -50,9 +51,8 @@ year_column = st.selectbox(
 )
 
 value_options = [column for column in table.columns if column != year_column]
-numeric_values = [
-    column for column in value_options if pd.api.types.is_numeric_dtype(table[column])
-]
+numeric_values = importer.numeric_like_columns(table, exclude=[year_column])
+numeric_values = [column for column in numeric_values if column in value_options]
 value_columns = st.multiselect(
     t("value_columns_label", lang),
     options=value_options,
@@ -137,4 +137,53 @@ st.download_button(
     data=data.to_csv(index=False).encode("utf-8-sig"),
     file_name="clean_data.csv",
     mime="text/csv",
+)
+
+st.caption(t("pdf_language_note", lang))
+pdf_language_index = list(pdf.PDF_LANGUAGES).index(lang) if lang in pdf.PDF_LANGUAGES else 0
+pdf_language = st.selectbox(
+    t("pdf_language_label", lang),
+    options=list(pdf.PDF_LANGUAGES),
+    index=pdf_language_index,
+    format_func=SUPPORTED_LANGUAGES.get,
+)
+
+pdf_data = result.data.copy()
+if group_column is None:
+    pdf_data["group"] = t("group_all", pdf_language)
+pdf_summary = importer.summarize(pdf_data)
+
+
+@st.cache_data(show_spinner=False)
+def _pdf_bytes(
+    pdf_language: str,
+    filename: str,
+    data: pd.DataFrame,
+    report: importer.CleanReport,
+    summary: pd.DataFrame,
+    percent: bool,
+) -> bytes:
+    """Build the PDF report in memory."""
+    return pdf.build_import_report(
+        pdf_language,
+        filename,
+        data,
+        report,
+        summary,
+        percent,
+    )
+
+
+st.download_button(
+    t("download_pdf", lang),
+    data=_pdf_bytes(
+        pdf_language,
+        uploaded.name,
+        pdf_data,
+        result.report,
+        pdf_summary,
+        percent,
+    ),
+    file_name="report.pdf",
+    mime="application/pdf",
 )

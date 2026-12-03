@@ -15,6 +15,7 @@ Chaque page appelle modules.ui.layout.setup_page(title_key) en premier : elle co
 Projection : modules/analysis/forecast.py. Toujours présentée comme projection de tendance, jamais comme prédiction ; afficher t('projection_note') à côté. L'intervalle de prédiction sous-estime l'incertitude réelle (valeurs JMP déjà lissées par un modèle).
 Les pages qui lisent les données appellent ensure_dataset() si la base est absente ; les tests ne doivent jamais utiliser le réseau (fixture _no_network, ou mock des fonctions fetch_all).
 Fichiers utilisateur : modules/analysis/importer.py (limites MAX_BYTES et MAX_ROWS), jamais écrits sur disque ; toute erreur d'import est un ImportDataError dont le code est une clé i18n import_error_<code> ; tests avec données fictives.
+PDF : modules/reports/pdf.py, langues fr et en uniquement ; tout texte provenant de l'utilisateur passe par _safe() ; aucune couleur en dur.
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
@@ -75,7 +76,9 @@ source citée.
 │   │   ├── ar.json
 │   │   ├── en.json
 │   │   └── fr.json
-│   ├── reports/__init__.py
+│   ├── reports/
+│   │   ├── __init__.py
+│   │   └── pdf.py
 │   ├── services/
 │   │   ├── __init__.py
 │   │   ├── sdg.py
@@ -114,6 +117,7 @@ source citée.
 │   ├── test_i18n.py
 │   ├── test_import_page.py
 │   ├── test_importer.py
+│   ├── test_pdf.py
 │   ├── test_quality.py
 │   ├── test_sdg.py
 │   ├── test_smoke.py
@@ -139,6 +143,6 @@ Optimiser les images : `.\.venv\Scripts\python.exe tools\optimize_images.py`
 - [x] Squelette du projet, thème centralisé, images optimisées, tests de base
 - [x] Étape 1 : jeu de données unifié du Tchad (Banque mondiale + UN SDG API) en SQLite ; reconstruction : .\.venv\Scripts\python.exe tools\build_dataset.py
 - [~] Étape 2 : i18n, page d'accueil et tableau de bord (séries historiques) faits ; connexion st.login() à faire
-- [~] Étape 3 : import, nettoyage et indicateurs faits (modules/analysis/importer.py, pages/2_import.py) ; rapport PDF à faire
+- [x] Étape 3 : import, nettoyage et indicateurs faits (modules/analysis/importer.py, pages/2_import.py)
 - [x] Étape 4 : graphiques Plotly historiques et projection de tendance faits (pages/1_dashboard.py, modules/analysis/forecast.py)
-- [ ] Étape 5 : export PDF (français ou anglais), tests, rapport
+- [~] Étape 5 : export PDF de l'analyse importée fait (modules/reports/pdf.py) ; PDF du tableau de bord Tchad à faire

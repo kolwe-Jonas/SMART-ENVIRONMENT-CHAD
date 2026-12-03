@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 import json
+import zipfile
 from dataclasses import dataclass
 from pathlib import PurePath
 
@@ -11,6 +12,7 @@ import pandas as pd
 
 MAX_BYTES = 5 * 1024 * 1024
 MAX_ROWS = 100_000
+MAX_UNCOMPRESSED_BYTES = 50 * 1024 * 1024
 SUPPORTED_SUFFIXES = (".csv", ".xlsx", ".json")
 ERROR_CODES = ("unsupported", "too_large", "unreadable", "too_many_rows", "empty", "bad_columns")
 LONG_COLUMNS = ["group", "year", "indicator", "value"]
@@ -56,7 +58,7 @@ def _read_csv(content: bytes) -> pd.DataFrame:
             break
         except UnicodeDecodeError:
             continue
-    return pd.read_csv(io.StringIO(text), sep=None, engine="python")
+    return pd.read_csv(io.StringIO(text), sep=None, engine="python", nrows=MAX_ROWS + 1)
 
 
 def _read_json(content: bytes) -> pd.DataFrame:
@@ -72,6 +74,17 @@ def _read_json(content: bytes) -> pd.DataFrame:
     raise ImportDataError("unreadable", "unsupported JSON structure")
 
 
+def _check_zip_size(content: bytes) -> None:
+    """Reject .xlsx files whose uncompressed content is suspiciously large (zip bomb protection)."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+            total = sum(info.file_size for info in archive.infolist())
+    except zipfile.BadZipFile as error:
+        raise ImportDataError("unreadable", "not a valid .xlsx file") from error
+    if total > MAX_UNCOMPRESSED_BYTES:
+        raise ImportDataError("too_large", f"{total} bytes once uncompressed")
+
+
 def read_table(content: bytes, filename: str) -> pd.DataFrame:
     """Parse an uploaded file into a DataFrame, enforcing size and row limits."""
     if len(content) > MAX_BYTES:
@@ -83,7 +96,8 @@ def read_table(content: bytes, filename: str) -> pd.DataFrame:
         if suffix == ".csv":
             frame = _read_csv(content)
         elif suffix == ".xlsx":
-            frame = pd.read_excel(io.BytesIO(content), engine="openpyxl")
+            _check_zip_size(content)
+            frame = pd.read_excel(io.BytesIO(content), engine="openpyxl", nrows=MAX_ROWS + 1)
         else:
             frame = _read_json(content)
     except ImportDataError:
@@ -115,6 +129,19 @@ def _to_year(series: pd.Series) -> pd.Series:
     if int(is_year.sum()) >= max(1, int(series.notna().sum()) // 2):
         return numeric.where(is_year)
     return pd.to_datetime(series, errors="coerce").dt.year.astype("float64")
+
+
+def numeric_like_columns(table: pd.DataFrame, exclude: list[str] | None = None, min_share: float = 0.5) -> list[str]:
+    """Columns where at least `min_share` of the filled cells can be read as numbers (decimal commas included)."""
+    skipped = set(exclude or [])
+    found: list[str] = []
+    for column in table.columns:
+        if column in skipped:
+            continue
+        filled = int(table[column].notna().sum())
+        if filled and int(_to_number(table[column]).notna().sum()) / filled >= min_share:
+            found.append(column)
+    return found
 
 
 def clean_table(
