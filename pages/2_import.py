@@ -11,11 +11,13 @@ from modules.i18n import SUPPORTED_LANGUAGES, t
 from modules.reports import pdf
 from modules.ui.images import set_background, show
 from modules.ui.layout import setup_page
+from modules.ui.auth import require_login
 
 lang = setup_page("import_title")
 set_background("bg_accueil")
 show("logo_symbole", width=100)
 st.title(t("import_title", lang))
+require_login(lang)
 st.write(t("import_intro", lang))
 st.caption(t("privacy_note", lang))
 

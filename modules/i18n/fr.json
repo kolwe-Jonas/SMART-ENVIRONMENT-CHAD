@@ -91,5 +91,12 @@
   "projection_fit_info": "Droite ajustée sur {start}–{end} : {slope} points par an",
   "projection_clipped": "La tendance linéaire atteint la limite (0 % ou 100 %) d'ici {year} : la valeur est plafonnée, et la tendance réelle ne resterait pas linéaire près de cette limite.",
   "data_building": "Construction des données à partir des sources (première utilisation)…",
-  "data_unavailable": "Impossible de construire les données pour le moment (sources inaccessibles). Réessayez plus tard."
+  "data_unavailable": "Impossible de construire les données pour le moment (sources inaccessibles). Réessayez plus tard.",
+  "login_required_title": "Connexion requise",
+  "login_required_text": "Connectez-vous pour importer et analyser vos données.",
+  "login_google": "Se connecter avec Google",
+  "login_microsoft": "Se connecter avec Microsoft",
+  "logout": "Se déconnecter",
+  "auth_not_configured": "La connexion n'est pas encore configurée sur ce serveur : cette page reste fermée.",
+  "signed_in_as": "Connecté : {name}"
 }

@@ -17,6 +17,7 @@ Les pages qui lisent les données appellent ensure_dataset() si la base est abse
 Fichiers utilisateur : modules/analysis/importer.py (limites MAX_BYTES et MAX_ROWS), jamais écrits sur disque ; toute erreur d'import est un ImportDataError dont le code est une clé i18n import_error_<code> ; tests avec données fictives.
 PDF : modules/reports/pdf.py, langues fr et en uniquement ; tout texte provenant de l'utilisateur passe par _safe() ; aucune couleur en dur.
 Dans modules/reports/pdf.py : _safe() uniquement pour le texte des Paragraph, _plain() pour cellules de tableau en texte simple, légendes, chaînes de dessin et canvas. Contrôle visuel : .\.venv\Scripts\python.exe tools\make_sample_pdf.py puis ouvrir data/samples/sample_report_fr.pdf.
+Authentification : modules/ui/auth.py. Toute page protégée appelle require_login(lang) tout de suite après son titre (fermée par défaut si la connexion n'est pas configurée). Secrets dans .streamlit/secrets.toml (jamais commité ; modèle : .streamlit/secrets.toml.example). Les tests ne font jamais de vraie connexion : ils remplacent modules.ui.auth.is_logged_in et configured_providers.
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
@@ -30,7 +31,8 @@ source citée.
 ├── .env.example
 ├── .gitignore
 ├── .streamlit/
-│   └── config.toml
+│   ├── config.toml
+│   └── secrets.toml.example
 ├── .vscode/
 │   ├── extensions.json
 │   ├── launch.json
@@ -87,6 +89,7 @@ source citée.
 │   │   └── worldbank.py
 │   └── ui/
 │       ├── __init__.py
+│       ├── auth.py
 │       ├── images.py
 │       └── layout.py
 ├── pages/
@@ -110,6 +113,7 @@ source citée.
 │       └── logo_symbole.png
 ├── tests/
 │   ├── test_app.py
+│   ├── test_auth.py
 │   ├── test_bootstrap.py
 │   ├── test_catalog.py
 │   ├── test_dashboard.py
@@ -144,7 +148,7 @@ Optimiser les images : `.\.venv\Scripts\python.exe tools\optimize_images.py`
 ## État d'avancement
 - [x] Squelette du projet, thème centralisé, images optimisées, tests de base
 - [x] Étape 1 : jeu de données unifié du Tchad (Banque mondiale + UN SDG API) en SQLite ; reconstruction : .\.venv\Scripts\python.exe tools\build_dataset.py
-- [~] Étape 2 : i18n, page d'accueil et tableau de bord (séries historiques) faits ; connexion st.login() à faire
+- [~] Étape 2 : i18n, accueil, tableau de bord et connexion (code, page d'import protégée) faits ; identifiants Google et Microsoft à configurer
 - [x] Étape 3 : import, nettoyage et indicateurs faits (modules/analysis/importer.py, pages/2_import.py)
 - [x] Étape 4 : graphiques Plotly historiques et projection de tendance faits (pages/1_dashboard.py, modules/analysis/forecast.py)
 - [~] Étape 5 : export PDF de l'analyse importée fait (modules/reports/pdf.py) ; PDF du tableau de bord Tchad à faire

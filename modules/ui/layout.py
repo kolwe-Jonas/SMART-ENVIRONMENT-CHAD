@@ -4,6 +4,7 @@ from __future__ import annotations
 import streamlit as st
 
 from modules.i18n import DEFAULT_LANG, SUPPORTED_LANGUAGES, is_rtl, t
+from modules.ui.auth import render_account_box
 
 
 def setup_page(title_key: str) -> str:
@@ -29,4 +30,5 @@ def setup_page(title_key: str) -> str:
             </style>""",
             unsafe_allow_html=True,
         )
+    render_account_box(lang)
     return lang

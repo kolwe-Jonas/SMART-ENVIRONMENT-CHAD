@@ -13,3 +13,4 @@ pip-audit
 detect-secrets
 ruff
 defusedxml
+Authlib>=1.3.2

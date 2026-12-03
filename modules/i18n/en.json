@@ -91,5 +91,12 @@
   "projection_fit_info": "Line fitted on {start}–{end}: {slope} points per year",
   "projection_clipped": "The linear trend reaches the limit (0% or 100%) by {year}: the value is capped, and the real trend would not stay linear near that limit.",
   "data_building": "Building the data from the sources (first use)…",
-  "data_unavailable": "Unable to build the data right now (sources unreachable). Please try again later."
+  "data_unavailable": "Unable to build the data right now (sources unreachable). Please try again later.",
+  "login_required_title": "Login required",
+  "login_required_text": "Log in to import and analyse your data.",
+  "login_google": "Log in with Google",
+  "login_microsoft": "Log in with Microsoft",
+  "logout": "Log out",
+  "auth_not_configured": "Login is not configured on this server yet: this page stays closed.",
+  "signed_in_as": "Signed in: {name}"
 }
