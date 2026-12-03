@@ -46,3 +46,24 @@ def test_arabic_is_refused():
     summary = importer.summarize(result.data)
     with pytest.raises(ValueError):
         pdf.build_import_report("ar", "data.csv", result.data, result.report, summary, percent=True)
+
+
+def test_plain_keeps_text_literal_and_replaces_non_latin():
+    assert pdf._plain("R&D <1>") == "R&D <1>"
+    assert pdf._plain("é–") == "é–"
+    assert pdf._plain("الشمال") == "??????"
+
+
+def test_safe_escapes_markup_for_paragraphs():
+    assert pdf._safe("R&D <1>") == "R&amp;D &lt;1&gt;"
+
+
+def test_chart_series_are_limited_sorted_and_complete():
+    rows = [
+        {"group": f"g{i}", "year": 2020 + j, "indicator": "v", "value": float(i + j)}
+        for i in range(8)
+        for j in range(2)
+    ]
+    series = pdf._chart_series(pd.DataFrame(rows))
+    assert [name for name, _ in series] == [f"g{i}" for i in range(6)]
+    assert all(len(points) == 2 for _, points in series)

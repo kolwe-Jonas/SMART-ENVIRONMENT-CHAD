@@ -16,6 +16,7 @@ Projection : modules/analysis/forecast.py. Toujours présentée comme projection
 Les pages qui lisent les données appellent ensure_dataset() si la base est absente ; les tests ne doivent jamais utiliser le réseau (fixture _no_network, ou mock des fonctions fetch_all).
 Fichiers utilisateur : modules/analysis/importer.py (limites MAX_BYTES et MAX_ROWS), jamais écrits sur disque ; toute erreur d'import est un ImportDataError dont le code est une clé i18n import_error_<code> ; tests avec données fictives.
 PDF : modules/reports/pdf.py, langues fr et en uniquement ; tout texte provenant de l'utilisateur passe par _safe() ; aucune couleur en dur.
+Dans modules/reports/pdf.py : _safe() uniquement pour le texte des Paragraph, _plain() pour cellules de tableau en texte simple, légendes, chaînes de dessin et canvas. Contrôle visuel : .\.venv\Scripts\python.exe tools\make_sample_pdf.py puis ouvrir data/samples/sample_report_fr.pdf.
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
@@ -129,6 +130,7 @@ source citée.
     ├── check_apis.py
     ├── check_sdg.py
     ├── inspect_samples.py
+    ├── make_sample_pdf.py
     ├── optimize_images.py
     └── validate_dataset.py
 ```
