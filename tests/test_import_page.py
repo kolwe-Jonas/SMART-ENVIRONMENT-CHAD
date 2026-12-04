@@ -38,3 +38,13 @@ def test_page_asks_for_login_when_a_provider_is_configured(monkeypatch):
     assert not at.exception
     assert len(at.button) >= 1
     assert len(at.info) == 0
+
+
+def test_page_opens_with_a_notice_when_the_local_bypass_is_active(monkeypatch):
+    monkeypatch.setattr("modules.ui.auth.is_logged_in", lambda: False)
+    monkeypatch.setattr("modules.ui.auth.dev_bypass_active", lambda: True)
+    at = AppTest.from_file(PAGE, default_timeout=20)
+    at.run()
+    assert not at.exception
+    assert len(at.warning) >= 1
+    assert len(at.info) >= 1

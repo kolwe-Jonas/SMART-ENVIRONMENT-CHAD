@@ -1,11 +1,16 @@
 """Authentication helpers on top of Streamlit's OIDC login (st.login). Pages protected by require_login fail closed."""
 from __future__ import annotations
 
+import os
+
 import streamlit as st
 
 from modules.i18n import t
 
 KNOWN_PROVIDERS = ("google", "microsoft")
+DEV_BYPASS_ENV = "SMART_ALLOW_DEV_BYPASS"
+LOCAL_HOSTS = ("localhost", "127.0.0.1")
+PROXY_HEADERS = ("X-Forwarded-For", "X-Forwarded-Host", "X-Real-IP", "Forwarded")
 
 
 def configured_providers() -> list[str]:
@@ -37,9 +42,29 @@ def _display_name() -> str:
         return ""
 
 
+def _host_is_local() -> bool:
+    """Return True when the page is reached through localhost or 127.0.0.1 (Host request header)."""
+    try:
+        headers = st.context.headers
+        if any(header in headers for header in PROXY_HEADERS):
+            return False
+        host = str(headers.get("Host", "")).split(":")[0].lower()
+    except Exception:  # headers unavailable (tests, no script context): treat as not local
+        return False
+    return host in LOCAL_HOSTS
+
+
+def dev_bypass_active() -> bool:
+    """Require the exact environment value; the address check is defense in depth, not a substitute for omitting it on servers."""
+    return os.environ.get(DEV_BYPASS_ENV) == "1" and _host_is_local()
+
+
 def require_login(lang: str) -> None:
     """Stop the page unless the user is logged in. Without a valid auth configuration the page stays closed."""
     if is_logged_in():
+        return
+    if dev_bypass_active():
+        st.warning(t("dev_bypass_banner", lang))
         return
     providers = configured_providers()
     st.subheader(t("login_required_title", lang))

@@ -107,5 +107,6 @@
   "home_card_sanitation": "Access to sanitation, and the practice of open defecation.",
   "home_card_hygiene": "Basic facilities for washing hands with water and soap.",
   "open_dashboard": "See details",
-  "pdf_building": "Preparing the PDF…"
+  "pdf_building": "Preparing the PDF…",
+  "dev_bypass_banner": "Local development mode: login is disabled on this machine. Never enable it on a server."
 }

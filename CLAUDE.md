@@ -21,6 +21,8 @@ Fichiers utilisateur : modules/analysis/importer.py (limites MAX_BYTES et MAX_RO
 PDF : modules/reports/pdf.py, langues fr et en uniquement ; tout texte provenant de l'utilisateur passe par _safe() ; aucune couleur en dur.
 Dans modules/reports/pdf.py : _safe() uniquement pour le texte des Paragraph, _plain() pour cellules de tableau en texte simple, légendes, chaînes de dessin et canvas. Contrôle visuel : .\.venv\Scripts\python.exe tools\make_sample_pdf.py puis ouvrir data/samples/sample_report_fr.pdf.
 Authentification : modules/ui/auth.py. Toute page protégée appelle require_login(lang) tout de suite après son titre (fermée par défaut si la connexion n'est pas configurée). Secrets dans .streamlit/secrets.toml (jamais commité ; modèle : .streamlit/secrets.toml.example). Les tests ne font jamais de vraie connexion : ils remplacent modules.ui.auth.is_logged_in et configured_providers.
+Contournement local : modules.ui.auth.dev_bypass_active() (variable SMART_ALLOW_DEV_BYPASS=1 ET Host localhost/127.0.0.1). Ne jamais définir cette variable dans la configuration d'un serveur ou d'une CI.
+Le contournement local ne fait pas confiance à l'en-tête Host seul : tout en-tête de reverse proxy le désactive.
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
