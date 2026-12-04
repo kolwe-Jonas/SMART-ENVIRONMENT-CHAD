@@ -14,6 +14,7 @@ modules.i18n.t(key, lang) ; les clés doivent exister dans fr.json, ar.json et e
 Chaque page appelle modules.ui.layout.setup_page(title_key) en premier : elle configure la page, affiche le sélecteur de langue (clé de widget 'lang') et le CSS RTL.
 Navigation : app.py est le routeur (st.navigation) ; chaque page appelle setup_page(title_key) en premier ; les données passent par modules.ui.data.get_observations(lang) ; le CSS commun est dans modules/ui/style.py (couleurs de config/theme.py uniquement).
 Le thème du tableau de bord est la clé de session 'dashboard_theme' (widget radio) : l'accueil la renseigne avant st.switch_page.
+Graphiques : toute figure Plotly passe par modules.ui.charts.style_figure(figure, lang, percent) et st.plotly_chart(..., config=PLOT_CONFIG). Opérations longues : with modules.ui.loading.loading(message). Ne pas utiliser st.spinner.
 Projection : modules/analysis/forecast.py. Toujours présentée comme projection de tendance, jamais comme prédiction ; afficher t('projection_note') à côté. L'intervalle de prédiction sous-estime l'incertitude réelle (valeurs JMP déjà lissées par un modèle).
 Les pages qui lisent les données appellent ensure_dataset() si la base est absente ; les tests ne doivent jamais utiliser le réseau (fixture _no_network, ou mock des fonctions fetch_all).
 Fichiers utilisateur : modules/analysis/importer.py (limites MAX_BYTES et MAX_ROWS), jamais écrits sur disque ; toute erreur d'import est un ImportDataError dont le code est une clé i18n import_error_<code> ; tests avec données fictives.
@@ -96,9 +97,11 @@ source citée.
 │   └── ui/
 │       ├── __init__.py
 │       ├── auth.py
+│       ├── charts.py
 │       ├── data.py
 │       ├── images.py
 │       ├── layout.py
+│       ├── loading.py
 │       └── style.py
 ├── pages/
 │   ├── 0_home.py
@@ -140,6 +143,8 @@ source citée.
 │   ├── test_smoke.py
 │   ├── test_storage.py
 │   ├── test_theme_consistency.py
+│   ├── test_charts.py
+│   ├── test_ui_style.py
 │   └── test_worldbank.py
 └── tools/
     ├── build_dataset.py

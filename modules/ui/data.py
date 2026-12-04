@@ -13,6 +13,7 @@ from modules.i18n import t
 from modules.services import storage
 from modules.services.sdg import SdgApiError
 from modules.services.worldbank import WorldBankError
+from modules.ui.loading import loading
 
 LOAD_ERRORS = (
     requests.RequestException,
@@ -44,7 +45,7 @@ def get_observations(lang: str, stop_on_error: bool = True) -> pd.DataFrame:
     """
     try:
         if not storage.DEFAULT_DB_PATH.exists():
-            with st.spinner(t("data_building", lang)):
+            with loading(t("data_building", lang)):
                 bootstrap.ensure_dataset()  # called through the module so tests can replace it
         return _load(_db_mtime())
     except LOAD_ERRORS:

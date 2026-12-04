@@ -9,9 +9,11 @@ from config.theme import COLORWAY
 from modules.analysis import importer
 from modules.i18n import SUPPORTED_LANGUAGES, t
 from modules.reports import pdf
+from modules.ui.charts import PLOT_CONFIG, style_figure
 from modules.ui.images import set_background, show
 from modules.ui.layout import setup_page
 from modules.ui.auth import require_login
+from modules.ui.loading import loading
 
 lang = setup_page("import_title")
 set_background("bg_accueil")
@@ -128,11 +130,11 @@ for indicator, indicator_data in data.groupby("indicator", sort=True):
     )
     figure.update_xaxes(title_text=t("year_label", lang))
     if percent:
-        figure.update_yaxes(range=[0, 100], title_text=t("unit_percent_label", lang))
+        figure.update_yaxes(title_text=t("unit_percent_label", lang))
     else:
         figure.update_yaxes(title_text=str(indicator))
-    figure.update_layout(legend_title_text="")
-    st.plotly_chart(figure, width="stretch")
+    figure = style_figure(figure, lang, percent=percent)
+    st.plotly_chart(figure, width="stretch", config=PLOT_CONFIG)
 
 st.download_button(
     t("download_clean", lang),
@@ -176,16 +178,19 @@ def _pdf_bytes(
     )
 
 
-st.download_button(
-    t("download_pdf", lang),
-    data=_pdf_bytes(
+with loading(t("pdf_building", lang)):
+    pdf_bytes = _pdf_bytes(
         pdf_language,
         uploaded.name,
         pdf_data,
         result.report,
         pdf_summary,
         percent,
-    ),
+    )
+
+st.download_button(
+    t("download_pdf", lang),
+    data=pdf_bytes,
     file_name="report.pdf",
     mime="application/pdf",
 )

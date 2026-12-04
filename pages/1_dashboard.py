@@ -9,6 +9,7 @@ from config.theme import COLORWAY
 from modules.analysis.catalog import HORIZON_YEAR, LOCATIONS, TARGETS, THEMES
 from modules.analysis.forecast import ForecastError, forecast_trend, scenario_range
 from modules.i18n import t
+from modules.ui.charts import PLOT_CONFIG, style_figure
 from modules.ui.data import get_observations
 from modules.ui.images import set_background, show
 from modules.ui.layout import setup_page
@@ -74,9 +75,9 @@ for indicator in THEMES[selected_theme]:
         template="sec",
     )
     figure.update_xaxes(title_text=t("year_label", lang))
-    figure.update_yaxes(range=[0, 100], title_text=t("unit_percent_label", lang))
-    figure.update_layout(legend_title_text="")
-    st.plotly_chart(figure, width="stretch")
+    figure.update_yaxes(title_text=t("unit_percent_label", lang))
+    figure = style_figure(figure, lang, percent=True)
+    st.plotly_chart(figure, width="stretch", config=PLOT_CONFIG)
 
     if not st.toggle(t("projection_toggle", lang), key=f"proj_{indicator}"):
         continue
@@ -128,6 +129,7 @@ for indicator in THEMES[selected_theme]:
             fillcolor=band_color,
             name=t("projection_interval_label", lang),
             legendrank=3,
+            hoverinfo="skip",
         )
     )
     projection_figure.add_trace(
@@ -152,9 +154,9 @@ for indicator in THEMES[selected_theme]:
         )
     )
     projection_figure.update_xaxes(title_text=t("year_label", lang))
-    projection_figure.update_yaxes(range=[0, 100], title_text=t("unit_percent_label", lang))
-    projection_figure.update_layout(legend_title_text="")
-    st.plotly_chart(projection_figure, width="stretch")
+    projection_figure.update_yaxes(title_text=t("unit_percent_label", lang))
+    projection_figure = style_figure(projection_figure, lang, percent=True)
+    st.plotly_chart(projection_figure, width="stretch", config=PLOT_CONFIG)
 
     projected_value = float(trend.frame.iloc[-1]["fitted"])
     st.caption(

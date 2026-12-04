@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from config.theme import DARK_GREEN, LIGHT_GRAY, WHITE
+from config.theme import DARK_GREEN, GREEN, LIGHT_GRAY, WHITE
 
 
 def rgba(hex_color: str, alpha: float) -> str:
@@ -34,6 +34,35 @@ def inject_global_css() -> None:
         }}
         [data-testid="stVerticalBlockBorderWrapper"] {{
             border-radius: 12px;
+        }}
+        .smart-spinner {{
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: {DARK_GREEN};
+        }}
+        .smart-spinner-circle {{
+            width: 1.1rem;
+            height: 1.1rem;
+            border: 3px solid {LIGHT_GRAY};
+            border-top-color: {GREEN};
+            border-radius: 50%;
+            animation: smart-spin 0.8s linear infinite;
+        }}
+        @keyframes smart-spin {{
+            to {{ transform: rotate(360deg); }}
+        }}
+        @media (prefers-reduced-motion: reduce) {{
+            .smart-spinner-circle {{ animation-duration: 3s; }}
+        }}
+        .js-plotly-plot .nsewdrag {{ cursor: crosshair !important; }}
+        @media (max-width: 640px) {{
+            [data-testid="stMainBlockContainer"],
+            [data-testid="stMain"] .block-container {{
+                padding: 1rem 1rem;
+                margin-top: 0.5rem;
+                border-radius: 12px;
+            }}
         }}
         </style>""",
         unsafe_allow_html=True,
