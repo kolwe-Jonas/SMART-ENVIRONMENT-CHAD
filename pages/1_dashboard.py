@@ -1,23 +1,15 @@
 """Historical WASH dashboard."""
 from __future__ import annotations
 
-import sqlite3
-
-import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import requests
 import streamlit as st
 
 from config.theme import COLORWAY
 from modules.analysis.catalog import HORIZON_YEAR, LOCATIONS, TARGETS, THEMES
-from modules.analysis.bootstrap import ensure_dataset
-from modules.analysis.dataset import DatasetError
 from modules.analysis.forecast import ForecastError, forecast_trend, scenario_range
 from modules.i18n import t
-from modules.services.sdg import SdgApiError
-from modules.services import storage
-from modules.services.worldbank import WorldBankError
+from modules.ui.data import get_observations
 from modules.ui.images import set_background, show
 from modules.ui.layout import setup_page
 
@@ -35,36 +27,7 @@ show("logo_symbole", width=100)
 st.title(t("dashboard_title", lang))
 
 
-@st.cache_data
-def load_data(db_mtime: float) -> pd.DataFrame:
-    """Load the unified dataset from SQLite."""
-    return storage.load_observations()
-
-
-def _db_mtime() -> float:
-    """Return the database modification time, or zero when it is missing."""
-    if storage.DEFAULT_DB_PATH.exists():
-        return storage.DEFAULT_DB_PATH.stat().st_mtime
-    return 0.0
-
-
-try:
-    if not storage.DEFAULT_DB_PATH.exists():
-        with st.spinner(t("data_building", lang)):
-            ensure_dataset()
-    data = load_data(_db_mtime())
-except (
-    requests.RequestException,
-    SdgApiError,
-    WorldBankError,
-    DatasetError,
-    sqlite3.Error,
-    OSError,
-    ValueError,
-    KeyError,
-):
-    st.error(t("data_unavailable", lang))
-    st.stop()
+data = get_observations(lang)
 
 theme_labels = {theme: t(f"section_{theme}", lang) for theme in THEMES}
 selected_theme = st.radio(

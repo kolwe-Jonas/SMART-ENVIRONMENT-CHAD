@@ -12,6 +12,7 @@ CSV, Excel, JSON.
 Langue active : st.session_state['lang'] (fr, ar, en). Tout texte visible passe par
 modules.i18n.t(key, lang) ; les clés doivent exister dans fr.json, ar.json et en.json (test dans tests/test_i18n.py).
 Chaque page appelle modules.ui.layout.setup_page(title_key) en premier : elle configure la page, affiche le sélecteur de langue (clé de widget 'lang') et le CSS RTL.
+Navigation : app.py est le routeur (st.navigation) ; chaque page appelle setup_page(title_key) en premier ; les données passent par modules.ui.data.get_observations(lang) ; le CSS commun est dans modules/ui/style.py (couleurs de config/theme.py uniquement).
 Projection : modules/analysis/forecast.py. Toujours présentée comme projection de tendance, jamais comme prédiction ; afficher t('projection_note') à côté. L'intervalle de prédiction sous-estime l'incertitude réelle (valeurs JMP déjà lissées par un modèle).
 Les pages qui lisent les données appellent ensure_dataset() si la base est absente ; les tests ne doivent jamais utiliser le réseau (fixture _no_network, ou mock des fonctions fetch_all).
 Fichiers utilisateur : modules/analysis/importer.py (limites MAX_BYTES et MAX_ROWS), jamais écrits sur disque ; toute erreur d'import est un ImportDataError dont le code est une clé i18n import_error_<code> ; tests avec données fictives.
@@ -75,6 +76,7 @@ source citée.
 │   │   ├── catalog.py
 │   │   ├── dataset.py
 │   │   ├── forecast.py
+│   │   ├── indicators.py
 │   │   ├── importer.py
 │   │   └── quality.py
 │   ├── i18n/
@@ -93,9 +95,12 @@ source citée.
 │   └── ui/
 │       ├── __init__.py
 │       ├── auth.py
+│       ├── data.py
 │       ├── images.py
-│       └── layout.py
+│       ├── layout.py
+│       └── style.py
 ├── pages/
+│   ├── 0_home.py
 │   ├── 1_dashboard.py
 │   ├── 2_import.py
 │   └── .gitkeep
@@ -122,6 +127,7 @@ source citée.
 │   ├── test_dashboard.py
 │   ├── test_dataset.py
 │   ├── test_forecast.py
+│   ├── test_indicators.py
 │   ├── test_i18n.py
 │   ├── test_import_page.py
 │   ├── test_importer.py

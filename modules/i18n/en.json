@@ -98,5 +98,13 @@
   "login_microsoft": "Log in with Microsoft",
   "logout": "Log out",
   "auth_not_configured": "Login is not configured on this server yet: this page stays closed.",
-  "signed_in_as": "Signed in: {name}"
+  "signed_in_as": "Signed in: {name}",
+  "nav_home": "Home",
+  "nav_dashboard": "Dashboard",
+  "nav_import": "Import my data",
+  "home_in_numbers": "Chad in numbers",
+  "home_card_water": "Share of the population with a basic or safely managed drinking water service.",
+  "home_card_sanitation": "Access to sanitation, and the practice of open defecation.",
+  "home_card_hygiene": "Basic facilities for washing hands with water and soap.",
+  "open_dashboard": "See details"
 }

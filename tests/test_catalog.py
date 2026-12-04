@@ -15,3 +15,10 @@ def test_every_indicator_has_a_reference_target():
 
     cataloged = {indicator for items in THEMES.values() for indicator in items}
     assert set(TARGETS) == cataloged
+
+
+def test_home_indicators_are_cataloged():
+    from modules.analysis.catalog import HOME_INDICATORS
+
+    cataloged = {indicator for items in THEMES.values() for indicator in items}
+    assert set(HOME_INDICATORS) <= cataloged

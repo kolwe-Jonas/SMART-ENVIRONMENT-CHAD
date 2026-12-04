@@ -74,6 +74,7 @@ Dans la configuration OIDC, l'adresse de redirection doit se terminer par
 ## Architecture
 
 - `config/` — thème centralisé.
+- `app.py` — routeur de navigation avec `st.navigation`.
 - `data/` — données brutes, traitées et échantillons ; les données traitées ne
   sont pas versionnées.
 - `docs/` — sources de données, décisions et images originales.
@@ -83,7 +84,7 @@ Dans la configuration OIDC, l'adresse de redirection doit se terminer par
 - `modules/reports/` — génération des rapports PDF.
 - `modules/services/` — accès aux API et stockage SQLite.
 - `modules/ui/` — authentification, images et mise en page.
-- `pages/` — tableau de bord et import.
+- `pages/` — pages d'accueil, tableau de bord et import.
 - `static/images/` — images optimisées utilisées par l'application.
 - `tests/` — tests automatisés.
 - `tools/` — scripts de construction, contrôle et optimisation.
@@ -95,7 +96,6 @@ Les choix techniques et fonctionnels sont consignés dans
 
 ## Limites connues
 
-- Les libellés du menu latéral ne sont pas encore traduits.
 - Les caractères non latins des données utilisateur sont remplacés par `?` dans
   les PDF.
 - Le format attendu des fichiers importés reste une hypothèse à confirmer avec

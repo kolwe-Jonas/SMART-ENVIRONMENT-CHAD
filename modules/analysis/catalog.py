@@ -17,3 +17,4 @@ TARGETS: dict[str, float] = {
     "hygiene_basic": 100.0,
     "open_defecation": 0.0,
 }
+HOME_INDICATORS: list[str] = ["water_basic", "sanitation_basic", "hygiene_basic", "open_defecation"]

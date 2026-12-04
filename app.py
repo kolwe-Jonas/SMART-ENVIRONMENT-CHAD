@@ -1,31 +1,28 @@
+"""Streamlit navigation router."""
 import streamlit as st
 
-from modules.i18n import t
-from modules.ui.images import set_background, show
-from modules.ui.layout import setup_page
+from modules.i18n import DEFAULT_LANG, t
 
-lang = setup_page("app_title")
-
-set_background("bg_accueil")
-
-show("logo_symbole", width=100)
-st.title(t("app_title", lang))
-st.subheader(t("home_tagline", lang))
-st.write(t("home_intro", lang))
-
-water_column, sanitation_column, hygiene_column = st.columns(3)
-
-with water_column:
-    show("illus_eau", width=220)
-    st.subheader(t("section_water", lang))
-
-with sanitation_column:
-    show("illus_assainissement", width=220)
-    st.subheader(t("section_sanitation", lang))
-
-with hygiene_column:
-    show("illus_hygiene", width=220)
-    st.subheader(t("section_hygiene", lang))
-
-st.markdown("---")
-st.caption(t("footer_sources", lang))
+lang = st.session_state.get("lang", DEFAULT_LANG)
+pages = [
+    st.Page(
+        "pages/0_home.py",
+        title=t("nav_home", lang),
+        icon=":material/home:",
+        url_path="home",
+        default=True,
+    ),
+    st.Page(
+        "pages/1_dashboard.py",
+        title=t("nav_dashboard", lang),
+        icon=":material/monitoring:",
+        url_path="dashboard",
+    ),
+    st.Page(
+        "pages/2_import.py",
+        title=t("nav_import", lang),
+        icon=":material/upload_file:",
+        url_path="import",
+    ),
+]
+st.navigation(pages, position="top").run()
