@@ -31,6 +31,7 @@ for indicator, column in zip(HOME_INDICATORS, st.columns(len(HOME_INDICATORS))):
             delta_color="inverse" if indicator == "open_defecation" else "normal",
         )
         st.caption(t("latest_year_caption", lang, year=result.year))
+        st.caption(t("change_since_caption", lang, year=result.first_year))
 
 water_column, sanitation_column, hygiene_column = st.columns(3)
 
@@ -39,21 +40,30 @@ with water_column:
         show("illus_eau", width=220)
         st.subheader(t("section_water", lang))
         st.write(t("home_card_water", lang))
-        st.page_link("pages/1_dashboard.py", label=t("open_dashboard", lang))
+        theme = "water"
+        if st.button(t("open_dashboard", lang), key=f"open_{theme}"):
+            st.session_state["dashboard_theme"] = theme
+            st.switch_page("pages/1_dashboard.py")
 
 with sanitation_column:
     with st.container(border=True):
         show("illus_assainissement", width=220)
         st.subheader(t("section_sanitation", lang))
         st.write(t("home_card_sanitation", lang))
-        st.page_link("pages/1_dashboard.py", label=t("open_dashboard", lang))
+        theme = "sanitation"
+        if st.button(t("open_dashboard", lang), key=f"open_{theme}"):
+            st.session_state["dashboard_theme"] = theme
+            st.switch_page("pages/1_dashboard.py")
 
 with hygiene_column:
     with st.container(border=True):
         show("illus_hygiene", width=220)
         st.subheader(t("section_hygiene", lang))
         st.write(t("home_card_hygiene", lang))
-        st.page_link("pages/1_dashboard.py", label=t("open_dashboard", lang))
+        theme = "hygiene"
+        if st.button(t("open_dashboard", lang), key=f"open_{theme}"):
+            st.session_state["dashboard_theme"] = theme
+            st.switch_page("pages/1_dashboard.py")
 
 with st.container(border=True):
     st.subheader(t("import_title", lang))

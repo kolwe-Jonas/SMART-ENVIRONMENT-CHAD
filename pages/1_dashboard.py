@@ -12,13 +12,7 @@ from modules.i18n import t
 from modules.ui.data import get_observations
 from modules.ui.images import set_background, show
 from modules.ui.layout import setup_page
-
-
-def _rgba(hex_color: str, alpha: float) -> str:
-    """Convert a theme hex color to an rgba string."""
-    color = hex_color.lstrip("#")
-    red, green, blue = (int(color[index : index + 2], 16) for index in (0, 2, 4))
-    return f"rgba({red}, {green}, {blue}, {alpha})"
+from modules.ui.style import rgba
 
 
 lang = setup_page("dashboard_title")
@@ -35,6 +29,7 @@ selected_theme = st.radio(
     options=list(THEMES),
     format_func=theme_labels.get,
     horizontal=True,
+    key="dashboard_theme",
 )
 
 for indicator in THEMES[selected_theme]:
@@ -111,7 +106,7 @@ for indicator in THEMES[selected_theme]:
 
     st.subheader(t("projection_title", lang, year=HORIZON_YEAR))
     projection_frame = trend.frame[trend.frame["year"] >= trend.window_end]
-    band_color = _rgba(COLORWAY[0], 0.18)
+    band_color = rgba(COLORWAY[0], 0.18)
     projection_figure = go.Figure()
     projection_figure.add_trace(
         go.Scatter(
