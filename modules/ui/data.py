@@ -46,7 +46,10 @@ def get_observations(lang: str, stop_on_error: bool = True) -> pd.DataFrame:
     try:
         if not storage.DEFAULT_DB_PATH.exists():
             with loading(t("data_building", lang)):
-                bootstrap.ensure_dataset()  # called through the module so tests can replace it
+                bootstrap.ensure_dataset_or_snapshot()  # called through the module so tests can replace it
+        notice = bootstrap.snapshot_in_use()
+        if notice is not None:
+            st.info(t("snapshot_notice", lang, date=notice))
         return _load(_db_mtime())
     except LOAD_ERRORS:
         if stop_on_error:

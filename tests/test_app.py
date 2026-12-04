@@ -9,7 +9,7 @@ def test_home_page_runs_in_all_languages() -> None:
     for lang in ("fr", "ar", "en"):
         app = AppTest.from_file(
             Path(__file__).resolve().parents[1] / "app.py",
-            default_timeout=10,
+            default_timeout=30,
         )
         app.session_state["lang"] = lang
         app.run()

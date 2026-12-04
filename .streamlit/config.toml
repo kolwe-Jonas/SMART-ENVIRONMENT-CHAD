@@ -1,8 +1,12 @@
 [server]
 # Limite des fichiers importes, en Mo
+# Streamlit bloque les fichiers au-dessus de 10 Mo.
 maxUploadSize = 10
 # Necessaire pour afficher les images du dossier static/
 enableStaticServing = true
+
+[client]
+showErrorDetails = "none"
 
 [browser]
 gatherUsageStats = false

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from modules.analysis.dataset import build_dataset  # noqa: E402
+from modules.analysis import bootstrap  # noqa: E402
 from modules.services import sdg, storage, worldbank  # noqa: E402
 
 
@@ -16,6 +17,9 @@ def main() -> None:
     sdg_frame = sdg.fetch_all()
     data = build_dataset(wb, sdg_frame)
     storage.save_observations(data)
+    if "--snapshot" in sys.argv:
+        bootstrap.write_snapshot(data)
+        print(f"snapshot written to {bootstrap.SNAPSHOT_DIR}")
     csv_path = storage.DEFAULT_DB_PATH.parent / "wash_chad.csv"
     data.to_csv(csv_path, index=False)
     print(f"rows={len(data)} | db={storage.DEFAULT_DB_PATH} | csv={csv_path}")

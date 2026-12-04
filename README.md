@@ -38,8 +38,10 @@ Dans PowerShell, depuis la racine du projet :
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 ```
+
+requirements.txt contient seulement les dépendances d'exécution.
 
 ## Lancement
 
@@ -61,6 +63,10 @@ si elle est absente. Pour la reconstruire manuellement :
 ```
 
 Les tests ne doivent pas utiliser le réseau ni dépendre du jeu de données généré.
+
+## Déploiement
+
+Les étapes de mise en ligne sont décrites dans [`docs/DEPLOIEMENT.md`](docs/DEPLOIEMENT.md).
 
 ## Configuration de la connexion
 

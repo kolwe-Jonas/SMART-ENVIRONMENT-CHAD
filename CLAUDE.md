@@ -23,6 +23,7 @@ Dans modules/reports/pdf.py : _safe() uniquement pour le texte des Paragraph, _p
 Authentification : modules/ui/auth.py. Toute page protégée appelle require_login(lang) tout de suite après son titre (fermée par défaut si la connexion n'est pas configurée). Secrets dans .streamlit/secrets.toml (jamais commité ; modèle : .streamlit/secrets.toml.example). Les tests ne font jamais de vraie connexion : ils remplacent modules.ui.auth.is_logged_in et configured_providers.
 Contournement local : modules.ui.auth.dev_bypass_active() (variable SMART_ALLOW_DEV_BYPASS=1 ET Host localhost/127.0.0.1). Ne jamais définir cette variable dans la configuration d'un serveur ou d'une CI.
 Le contournement local ne fait pas confiance à l'en-tête Host seul : tout en-tête de reverse proxy le désactive.
+Données : les pages passent par modules.ui.data.get_observations ; si les sources sont injoignables, bootstrap.ensure_dataset_or_snapshot utilise data/snapshot/ (rafraîchir avec tools/build_dataset.py --snapshot). Dépendances : requirements.txt (exécution, bornées) et requirements-dev.txt (tests). Gardes : tests/test_code_guards.py. Déploiement : docs/DEPLOIEMENT.md.
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
@@ -55,9 +56,13 @@ source citée.
 ├── data/
 │   ├── processed/.gitkeep
 │   ├── raw/.gitkeep
-│   └── samples/.gitkeep
+│   ├── samples/.gitkeep
+│   └── snapshot/
+│       ├── snapshot_meta.json
+│       └── wash_chad_snapshot.csv
 ├── docs/
 │   ├── DATA_SOURCES.md
+│   ├── DEPLOIEMENT.md
 │   ├── DECISIONS.md
 │   ├── favicon_apercu_32.png
 │   └── images_originales/
@@ -112,6 +117,7 @@ source citée.
 │   └── .gitkeep
 ├── pytest.ini
 ├── README.md
+├── requirements-dev.txt
 ├── requirements.txt
 ├── static/
 │   └── images/
@@ -130,6 +136,7 @@ source citée.
 │   ├── test_auth.py
 │   ├── test_bootstrap.py
 │   ├── test_catalog.py
+│   ├── test_code_guards.py
 │   ├── test_dashboard.py
 │   ├── test_dataset.py
 │   ├── test_forecast.py
@@ -143,6 +150,7 @@ source citée.
 │   ├── test_requirements.py
 │   ├── test_sdg.py
 │   ├── test_smoke.py
+│   ├── test_streamlit_config.py
 │   ├── test_storage.py
 │   ├── test_theme_consistency.py
 │   ├── test_charts.py

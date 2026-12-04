@@ -46,3 +46,11 @@ def test_third_party_imports_are_declared_in_requirements():
 
 def test_indirect_dependencies_are_declared():
     assert INDIRECT <= _requirement_names()
+
+
+def test_runtime_requirements_are_bounded_and_exclude_dev_tools():
+    lines = [line.split("#")[0].strip() for line in (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()]
+    lines = [line for line in lines if line]
+    unbounded = [line for line in lines if "<" not in line and "==" not in line]
+    assert not unbounded, f"Requirements without an upper bound: {unbounded}"
+    assert not ({"pytest", "ruff"} & _requirement_names())

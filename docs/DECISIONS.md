@@ -39,3 +39,8 @@
 | 2026-12-04 | Mobile : marges du panneau principal réduites sous 640 px ; graphiques responsives | Version téléphone = web responsive |
 | 2026-12-04 | Contournement de la connexion réservé au développement local : actif seulement si SMART_ALLOW_DEV_BYPASS vaut exactement 1 ET si l'adresse d'accès est localhost ou 127.0.0.1 ; bandeau d'avertissement ; fermé par défaut | Permettre de tester l'import et le PDF avant de configurer Google, sans jamais ouvrir un serveur déployé |
 | 2026-12-04 | Contournement local durci : refusé si un en-tête de reverse proxy est présent ; l'en-tête Host étant falsifiable, la variable d'environnement reste la protection principale | Réduire le risque d'activation sur un serveur derrière un proxy |
+| 2026-12-04 | Dépendances d'exécution bornées (version testée jusqu'à la majeure suivante) ; outils de test dans requirements-dev.txt ; la CI installe requirements-dev.txt | Déploiement reproductible sans figer les correctifs de sécurité |
+| 2026-12-04 | Réglages Streamlit de production : maxUploadSize 10 Mo, showErrorDetails "none", gatherUsageStats false | Limiter la mémoire, ne pas exposer de traces d'erreur, ne pas envoyer de statistiques d'usage |
+| 2026-12-04 | Copie de référence des données versionnée (data/snapshot/), utilisée si les sources en ligne sont injoignables, avec bandeau daté | Continuité de service (soutenance, connexion instable) |
+| 2026-12-04 | Gardes statiques automatiques : pas de couleur en dur hors du thème ; HTML brut limité à des modules relus | Faire respecter par les tests des règles de conception et de sécurité |
+| 2026-12-04 | Vérification avant déploiement dans un environnement virtuel vierge | Détecter une dépendance manquante avant l'hébergeur |

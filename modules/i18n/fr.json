@@ -108,5 +108,6 @@
   "home_card_hygiene": "Installations de base pour se laver les mains avec de l'eau et du savon.",
   "open_dashboard": "Voir le détail",
   "pdf_building": "Préparation du PDF…",
-  "dev_bypass_banner": "Mode développement local : la connexion est désactivée sur cette machine. Ne jamais l'activer sur un serveur."
+  "dev_bypass_banner": "Mode développement local : la connexion est désactivée sur cette machine. Ne jamais l'activer sur un serveur.",
+  "snapshot_notice": "Les sources en ligne sont injoignables : les données affichées sont la copie de référence du {date}."
 }

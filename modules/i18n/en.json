@@ -108,5 +108,6 @@
   "home_card_hygiene": "Basic facilities for washing hands with water and soap.",
   "open_dashboard": "See details",
   "pdf_building": "Preparing the PDF…",
-  "dev_bypass_banner": "Local development mode: login is disabled on this machine. Never enable it on a server."
+  "dev_bypass_banner": "Local development mode: login is disabled on this machine. Never enable it on a server.",
+  "snapshot_notice": "The online sources are unreachable: the data shown is the reference copy of {date}."
 }
