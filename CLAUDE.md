@@ -30,6 +30,9 @@ source citée.
 .
 ├── .env.example
 ├── .gitignore
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── .streamlit/
 │   ├── config.toml
 │   └── secrets.toml.example
@@ -122,8 +125,10 @@ source citée.
 │   ├── test_i18n.py
 │   ├── test_import_page.py
 │   ├── test_importer.py
+│   ├── test_i18n_keys.py
 │   ├── test_pdf.py
 │   ├── test_quality.py
+│   ├── test_requirements.py
 │   ├── test_sdg.py
 │   ├── test_smoke.py
 │   ├── test_storage.py
@@ -141,6 +146,7 @@ source citée.
 ## Commandes
 Lancer l'application : `.\.venv\Scripts\streamlit.exe run app.py`
 Lancer les tests : `.\.venv\Scripts\pytest.exe`
+CI : .github/workflows/tests.yml (pytest, Linux, Python 3.11). Les tests ne doivent jamais utiliser le réseau ni dépendre de data/processed.
 Reconstruire le jeu de données : `.\.venv\Scripts\python.exe tools\build_dataset.py`
 Contrôler la cohérence des données : `.\.venv\Scripts\python.exe tools\validate_dataset.py`
 Optimiser les images : `.\.venv\Scripts\python.exe tools\optimize_images.py`
