@@ -7,6 +7,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 graphify-out/
+# Local agent tooling
+.agents/
+.claude/skills/
+skills-lock.json
 # Secrets
 .env
 .streamlit/secrets.toml
