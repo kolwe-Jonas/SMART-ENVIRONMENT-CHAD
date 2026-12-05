@@ -32,8 +32,8 @@ Le premier passage Semgrep a été répété après le commit des nouveaux fichi
 |---|---|---|---|---|---|---|---|
 | 1 | Revue — `modules/ui/auth.py:45-59` | Le bypass local peut être atteint par un Host falsifié si la variable d'activation est définie dans un déploiement. | Moyenne | À confirmer selon la configuration de déploiement ; le comportement était présent dans le code initial. | Exiger un serveur lié à loopback, en plus du Host local et de la configuration de développement explicite. | Faible en production ; impose `--server.address localhost` pour le bypass local. | Corrigé — `026bc23` |
 | 2 | Revue — `pages/2_import.py:141-142` | Injection de formule possible dans le CSV téléchargé à partir de texte utilisateur. | Moyenne | À confirmer selon l'ouverture du fichier dans un tableur ; le contenu initial n'était pas neutralisé. | Préfixer les valeurs textuelles des colonnes de libellé commençant par les caractères de formule ; ne pas modifier les valeurs. | Faible ; les libellés commençant par ces caractères reçoivent une apostrophe dans le CSV. | Corrigé — `1571c12` |
-| 3 | Revue — `modules/ui/images.py:39` | Un nom d'image pouvait être interpolé sans validation explicite ; aucun chemin d'entrée utilisateur n'avait été établi. | Faible | À confirmer ; le risque dépendait d'un appelant non fiable. | Valider le nom par expression régulière et exiger un fichier image existant avant tout usage. | Faible pour tous les noms d'images actuellement utilisés. | Corrigé — `47fb6e4` |
+| 3 | Revue — `modules/ui/images.py:39` | Un nom d'image et des paramètres de style pouvaient être interpolés sans validation explicite ; aucun chemin d'entrée utilisateur n'avait été établi. | Faible | À confirmer ; le risque dépendait d'un appelant non fiable. | Valider le nom et l'existence du fichier ; limiter la position aux valeurs CSS prévues et le voile à `[0, 1]`. | Faible pour tous les noms et paramètres actuellement utilisés. | Corrigé — `47fb6e4`, `cc77579` |
 
 Les scans Gitleaks, Semgrep et pip-audit n'ont produit aucun constat à trier. Les trois
-constats manuels sont corrigés par les commits indiqués ; le contrôle des noms d'images
-ne change pas les paramètres de présentation fournis par les appels actuels.
+constats manuels sont corrigés par les commits indiqués ; les appels actuels gardent
+leurs noms et paramètres de présentation valides.
