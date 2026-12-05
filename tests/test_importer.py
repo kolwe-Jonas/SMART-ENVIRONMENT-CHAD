@@ -27,6 +27,27 @@ def test_read_csv_detects_the_delimiter():
     assert len(table) == 2
 
 
+@pytest.mark.parametrize("prefix", importer.FORMULA_PREFIXES)
+def test_neutralize_formulas_only_changes_text_label_columns(prefix):
+    original = pd.DataFrame(
+        {
+            "group": [f"{prefix}group", "normal group"],
+            "indicator": [f"{prefix}indicator", "normal indicator"],
+            "value": [f"{prefix}value", 12.5],
+        }
+    )
+    unchanged = original.copy(deep=True)
+
+    safe = importer.neutralize_formulas(original)
+
+    assert safe.loc[0, "group"] == f"'{prefix}group"
+    assert safe.loc[0, "indicator"] == f"'{prefix}indicator"
+    assert safe.loc[1, "group"] == "normal group"
+    assert safe.loc[1, "indicator"] == "normal indicator"
+    pd.testing.assert_series_equal(safe["value"], original["value"])
+    pd.testing.assert_frame_equal(original, unchanged)
+
+
 def test_read_json_records_and_wrapped_records():
     records = [{"year": 2020, "value": 1.0}, {"year": 2021, "value": 2.0}]
     assert len(importer.read_table(json.dumps(records).encode(), "x.json")) == 2

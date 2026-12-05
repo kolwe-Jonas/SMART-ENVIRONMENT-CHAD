@@ -138,7 +138,7 @@ for indicator, indicator_data in data.groupby("indicator", sort=True):
 
 st.download_button(
     t("download_clean", lang),
-    data=data.to_csv(index=False).encode("utf-8-sig"),
+    data=importer.neutralize_formulas(data).to_csv(index=False).encode("utf-8-sig"),
     file_name="clean_data.csv",
     mime="text/csv",
 )

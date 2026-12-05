@@ -15,6 +15,7 @@ MAX_ROWS = 100_000
 MAX_UNCOMPRESSED_BYTES = 50 * 1024 * 1024
 SUPPORTED_SUFFIXES = (".csv", ".xlsx", ".json")
 ERROR_CODES = ("unsupported", "too_large", "unreadable", "too_many_rows", "empty", "bad_columns")
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 LONG_COLUMNS = ["group", "year", "indicator", "value"]
 SUMMARY_COLUMNS = [
     "group", "indicator", "points", "first_year", "last_year", "first_value",
@@ -48,6 +49,19 @@ class CleanResult:
 
     data: pd.DataFrame
     report: CleanReport
+
+
+def neutralize_formulas(
+    frame: pd.DataFrame, columns: tuple[str, ...] = ("group", "indicator")
+) -> pd.DataFrame:
+    """Return a copy where text cells starting with a spreadsheet formula character get a leading apostrophe."""
+    safe = frame.copy()
+    for column in columns:
+        if column in safe.columns:
+            safe[column] = safe[column].map(
+                lambda cell: "'" + cell if isinstance(cell, str) and cell.startswith(FORMULA_PREFIXES) else cell
+            )
+    return safe
 
 
 def _read_csv(content: bytes) -> pd.DataFrame:
