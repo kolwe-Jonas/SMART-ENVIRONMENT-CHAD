@@ -48,3 +48,6 @@
 | 2026-12-05 | Contrôles de sécurité : Gitleaks (secrets), Semgrep (analyse statique), pip-audit (dépendances) ; Snyk non utilisé tant qu'aucun compte n'est configuré ; corrections seulement après triage validé | Aucune correction automatique du code ; décisions humaines |
 | 2026-12-05 | Tests de bout en bout avec Playwright (marqueur e2e, hors suite par défaut, job CI séparé) ; contournement de connexion défini seulement dans le processus de test | Vérifier le comportement réel (arabe, mobile, import, PDF) sans ralentir les tests unitaires |
 | 2026-12-05 | Plan de design consigné dans docs/DESIGN.md ; aucun changement d'interface avant validation explicite | Fonder les choix visuels sur les captures réelles, les contraintes RTL et l'usage mobile |
+| 2026-12-05 | Le contournement de connexion local exige aussi un serveur lié à localhost (--server.address localhost) ; st.context.ip_address écarté pour la sécurité | Un contrôle côté serveur ne peut pas être falsifié par un client |
+| 2026-12-05 | Le CSV exporté préfixe d'une apostrophe les textes commençant par = + - @ | Éviter l'exécution de formules à l'ouverture dans un tableur |
+| 2026-12-05 | Les noms d'images sont validés (lettres minuscules, chiffres, tiret bas, fichier existant) | Empêcher toute interpolation non validée dans le CSS |

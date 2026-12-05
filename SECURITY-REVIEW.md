@@ -2,7 +2,8 @@
 
 Date : 2026-12-05
 
-Portée : constats uniquement ; aucune correction de sécurité appliquée.
+Portée : constats initiaux et corrections appliquées dans des commits séparés ; aucune
+correction automatique n'a été exécutée.
 
 ## Résultats automatisés
 
@@ -25,12 +26,14 @@ Le premier passage Semgrep a été répété après le commit des nouveaux fichi
 - **Réseau** — `modules/services/worldbank.py` utilise une URL HTTPS fixe et un délai d'attente de 30 secondes ; `modules/services/sdg.py` utilise une URL HTTPS fixe et des délais d'attente de 60 secondes. Les accès SQLite de `modules/services/storage.py` utilisent des paramètres liés.
 - **Export CSV** — `pages/2_import.py:141-142` exporte sans neutralisation les valeurs textuelles fournies par l'utilisateur. Une cellule commençant par `=`, `+`, `-` ou `@` peut être interprétée comme une formule par certains tableurs.
 
-## Triage
+## Triage et statut après correction
 
-| # | Source | Constat | Gravité | Vrai positif / faux positif / à confirmer | Correctif proposé | Risque du correctif sur l'existant |
-|---|---|---|---|---|---|---|
-| 1 | Revue — `modules/ui/auth.py:45-59` | Le bypass local peut être atteint par un Host falsifié si la variable d'activation est définie dans un déploiement. | Moyenne | À confirmer selon la configuration de déploiement ; le comportement est présent dans le code. | Interdire le bypass en déploiement et ne l'autoriser que pour un serveur lié à loopback avec configuration de développement explicite. | Faible en production ; peut imposer une autre configuration aux développeurs locaux. |
-| 2 | Revue — `pages/2_import.py:141-142` | Injection de formule possible dans le CSV téléchargé à partir de texte utilisateur. | Moyenne | À confirmer selon l'ouverture du fichier dans un tableur ; le contenu exporté n'est pas neutralisé. | Préfixer les valeurs textuelles commençant par les caractères de formule ; ne pas modifier les colonnes numériques. | Moyen ; certains textes légitimes pourraient être affichés avec un préfixe d'échappement. |
-| 3 | Revue — `modules/ui/images.py:39` | Paramètres interpolés dans du CSS sans validation explicite ; injection CSS/UI possible si un appelant non fiable les contrôle. | Faible | À confirmer ; aucun chemin d'entrée utilisateur vers ces paramètres n'a été établi. | Autoriser seulement les positions prévues, borner `veil` à `[0, 1]` et contraindre les noms d'images à des basenames sûrs. | Faible pour les appels utilisant les valeurs actuellement prévues. |
+| # | Source | Constat | Gravité | Vrai positif / faux positif / à confirmer | Correctif proposé | Risque du correctif sur l'existant | Statut |
+|---|---|---|---|---|---|---|---|
+| 1 | Revue — `modules/ui/auth.py:45-59` | Le bypass local peut être atteint par un Host falsifié si la variable d'activation est définie dans un déploiement. | Moyenne | À confirmer selon la configuration de déploiement ; le comportement était présent dans le code initial. | Exiger un serveur lié à loopback, en plus du Host local et de la configuration de développement explicite. | Faible en production ; impose `--server.address localhost` pour le bypass local. | Corrigé — `026bc23` |
+| 2 | Revue — `pages/2_import.py:141-142` | Injection de formule possible dans le CSV téléchargé à partir de texte utilisateur. | Moyenne | À confirmer selon l'ouverture du fichier dans un tableur ; le contenu initial n'était pas neutralisé. | Préfixer les valeurs textuelles des colonnes de libellé commençant par les caractères de formule ; ne pas modifier les valeurs. | Faible ; les libellés commençant par ces caractères reçoivent une apostrophe dans le CSV. | Corrigé — `1571c12` |
+| 3 | Revue — `modules/ui/images.py:39` | Un nom d'image pouvait être interpolé sans validation explicite ; aucun chemin d'entrée utilisateur n'avait été établi. | Faible | À confirmer ; le risque dépendait d'un appelant non fiable. | Valider le nom par expression régulière et exiger un fichier image existant avant tout usage. | Faible pour tous les noms d'images actuellement utilisés. | Corrigé — `47fb6e4` |
 
-Les scans Gitleaks, Semgrep et pip-audit n'ont produit aucun constat à trier. Aucun correctif n'est inclus dans cette revue.
+Les scans Gitleaks, Semgrep et pip-audit n'ont produit aucun constat à trier. Les trois
+constats manuels sont corrigés par les commits indiqués ; le contrôle des noms d'images
+ne change pas les paramètres de présentation fournis par les appels actuels.
