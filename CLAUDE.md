@@ -9,6 +9,7 @@ application mobile native, cartographie avancée.
 CSV, Excel, JSON.
 ## Règles fonctionnelles : interface fr/ar/en (modules/i18n) ; connexion st.login()
 (Google, Microsoft) ; PDF téléchargeable après analyse ; PDF jamais en arabe.
+Les outils de sécurité produisent des constats, jamais de correction automatique ; chaque correction est un commit séparé avec un test.
 Langue active : st.session_state['lang'] (fr, ar, en). Tout texte visible passe par
 modules.i18n.t(key, lang) ; les clés doivent exister dans fr.json, ar.json et en.json (test dans tests/test_i18n.py).
 Chaque page appelle modules.ui.layout.setup_page(title_key) en premier : elle configure la page, affiche le sélecteur de langue (clé de widget 'lang') et le CSS RTL.

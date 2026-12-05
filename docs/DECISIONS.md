@@ -44,3 +44,5 @@
 | 2026-12-04 | Copie de référence des données versionnée (data/snapshot/), utilisée si les sources en ligne sont injoignables, avec bandeau daté | Continuité de service (soutenance, connexion instable) |
 | 2026-12-04 | Gardes statiques automatiques : pas de couleur en dur hors du thème ; HTML brut limité à des modules relus | Faire respecter par les tests des règles de conception et de sécurité |
 | 2026-12-04 | Vérification avant déploiement dans un environnement virtuel vierge | Détecter une dépendance manquante avant l'hébergeur |
+| 2026-12-05 | Architecture documentée par un générateur déterministe (docs/ARCHITECTURE.md) et testée (couverture des modules, absence de cycles) | Garder la documentation exacte et visible dans le mémoire |
+| 2026-12-05 | Contrôles de sécurité : Gitleaks (secrets), Semgrep (analyse statique), pip-audit (dépendances) ; Snyk non utilisé tant qu'aucun compte n'est configuré ; corrections seulement après triage validé | Aucune correction automatique du code ; décisions humaines |
