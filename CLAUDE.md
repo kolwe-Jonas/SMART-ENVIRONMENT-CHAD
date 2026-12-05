@@ -28,10 +28,15 @@ Données : les pages passent par modules.ui.data.get_observations ; si les sourc
 ## Design : premium et professionnel ; couleurs uniquement dans config/theme.py ;
 images via modules/ui/images.py ; originaux dans docs/images_originales/, versions
 optimisées dans static/images/ (script tools/optimize_images.py).
+Avant toute modification de l'interface, respecter le plan validé de docs/DESIGN.md ;
+ne pas coder de changement d'interface avant validation explicite.
 ## Conventions : type hints et docstring courte ; une fonction = une responsabilité ;
 textes visibles uniquement via i18n ; aucun secret dans le code (.env) ; chaque calcul
 de données a un test ; ne jamais inventer de données, toute valeur affichée vient d'une
 source citée.
+Tests navigateur : `.\.venv\Scripts\pytest.exe -m e2e` ; captures :
+`.\.venv\Scripts\python.exe tools\capture_screenshots.py` (sortie dans
+`data/samples/screenshots/`, non versionnée).
 ## Structure :
 ```text
 .

@@ -60,6 +60,8 @@ si elle est absente. Pour la reconstruire manuellement :
 
 ```powershell
 .\.venv\Scripts\pytest.exe
+.\.venv\Scripts\pytest.exe -m e2e
+.\.venv\Scripts\python.exe tools\capture_screenshots.py
 ```
 
 Les tests ne doivent pas utiliser le réseau ni dépendre du jeu de données généré.

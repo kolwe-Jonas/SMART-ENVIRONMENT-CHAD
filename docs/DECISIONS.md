@@ -46,3 +46,5 @@
 | 2026-12-04 | Vérification avant déploiement dans un environnement virtuel vierge | Détecter une dépendance manquante avant l'hébergeur |
 | 2026-12-05 | Architecture documentée par un générateur déterministe (docs/ARCHITECTURE.md) et testée (couverture des modules, absence de cycles) | Garder la documentation exacte et visible dans le mémoire |
 | 2026-12-05 | Contrôles de sécurité : Gitleaks (secrets), Semgrep (analyse statique), pip-audit (dépendances) ; Snyk non utilisé tant qu'aucun compte n'est configuré ; corrections seulement après triage validé | Aucune correction automatique du code ; décisions humaines |
+| 2026-12-05 | Tests de bout en bout avec Playwright (marqueur e2e, hors suite par défaut, job CI séparé) ; contournement de connexion défini seulement dans le processus de test | Vérifier le comportement réel (arabe, mobile, import, PDF) sans ralentir les tests unitaires |
+| 2026-12-05 | Plan de design consigné dans docs/DESIGN.md ; aucun changement d'interface avant validation explicite | Fonder les choix visuels sur les captures réelles, les contraintes RTL et l'usage mobile |
