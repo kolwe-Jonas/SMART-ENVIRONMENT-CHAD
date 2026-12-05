@@ -39,6 +39,7 @@ def test_every_provider_has_a_login_label():
 
 def test_dev_bypass_needs_the_exact_env_value_and_a_local_host(monkeypatch):
     monkeypatch.setattr(auth, "_host_is_local", lambda: True)
+    monkeypatch.setattr(auth, "_server_is_loopback", lambda: True)
     monkeypatch.delenv(auth.DEV_BYPASS_ENV, raising=False)
     assert auth.dev_bypass_active() is False
     monkeypatch.setenv(auth.DEV_BYPASS_ENV, "yes")
@@ -47,6 +48,29 @@ def test_dev_bypass_needs_the_exact_env_value_and_a_local_host(monkeypatch):
     assert auth.dev_bypass_active() is True
     monkeypatch.setattr(auth, "_host_is_local", lambda: False)
     assert auth.dev_bypass_active() is False
+
+
+@pytest.mark.parametrize(
+    ("address", "raises", "expected"),
+    [
+        ("localhost", False, True),
+        ("127.0.0.1", False, True),
+        ("LOCALHOST", False, True),
+        ("0.0.0.0", False, False),
+        ("", False, False),
+        (None, False, False),
+        (None, True, False),
+    ],
+)
+def test_server_is_loopback_uses_server_address(monkeypatch, address, raises, expected):
+    def get_option(option):
+        assert option == "server.address"
+        if raises:
+            raise RuntimeError("configuration unavailable")
+        return address
+
+    monkeypatch.setattr(auth.st, "get_option", get_option)
+    assert auth._server_is_loopback() is expected
 
 
 def test_host_check_accepts_only_local_hosts(monkeypatch):

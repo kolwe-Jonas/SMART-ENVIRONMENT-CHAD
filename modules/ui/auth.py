@@ -54,9 +54,27 @@ def _host_is_local() -> bool:
     return host in LOCAL_HOSTS
 
 
+def _server_is_loopback() -> bool:
+    """Return True only when Streamlit is configured to bind to a loopback address."""
+    try:
+        address = st.get_option("server.address")
+    except Exception:
+        return False
+    return isinstance(address, str) and address.lower() in LOCAL_HOSTS
+
+
 def dev_bypass_active() -> bool:
-    """Require the exact environment value; the address check is defense in depth, not a substitute for omitting it on servers."""
-    return os.environ.get(DEV_BYPASS_ENV) == "1" and _host_is_local()
+    """Require exact opt-in, a loopback server bind, and a local Host header.
+
+    The server bind cannot be falsified by a client. Do not use
+    st.context.ip_address: Streamlit discourages it for security checks, and
+    it is None for local access.
+    """
+    return (
+        os.environ.get(DEV_BYPASS_ENV) == "1"
+        and _server_is_loopback()
+        and _host_is_local()
+    )
 
 
 def require_login(lang: str) -> None:

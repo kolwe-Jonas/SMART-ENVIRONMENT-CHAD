@@ -79,7 +79,17 @@ jamais être commité. Les fournisseurs prévus sont Google puis Microsoft.
 Dans la configuration OIDC, l'adresse de redirection doit se terminer par
 `/oauth2callback`.
 
-Pour essayer les pages protégées sur sa propre machine sans configurer de fournisseur, définir la variable d'environnement SMART_ALLOW_DEV_BYPASS à 1 (PowerShell : `$env:SMART_ALLOW_DEV_BYPASS = "1"` avant de lancer Streamlit) et ouvrir l'application via localhost. Le contournement n'agit que si les deux conditions sont réunies ; il ne doit jamais être activé sur un serveur. Le contournement est refusé si la requête porte un en-tête de reverse proxy (X-Forwarded-For, X-Forwarded-Host, X-Real-IP, Forwarded). Le contrôle de l'adresse n'est qu'une protection supplémentaire : la vraie protection est de ne jamais définir la variable sur un serveur.
+Pour essayer les pages protégées sur sa propre machine sans configurer de fournisseur,
+définir la variable d'environnement puis lier explicitement Streamlit à localhost :
+
+```powershell
+$env:SMART_ALLOW_DEV_BYPASS = "1"
+.\.venv\Scripts\streamlit.exe run app.py --server.address localhost
+```
+
+Le contournement est refusé si le serveur n'est pas lié à localhost ou si la requête
+porte un en-tête de reverse proxy (X-Forwarded-For, X-Forwarded-Host, X-Real-IP,
+Forwarded). Ne jamais activer cette variable sur un serveur.
 
 ## Architecture
 
