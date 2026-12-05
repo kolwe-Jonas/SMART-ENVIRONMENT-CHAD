@@ -1,4 +1,5 @@
 # modules/ui/images.py
+import re
 from pathlib import Path
 
 import streamlit as st
@@ -9,12 +10,14 @@ IMG_DIR = Path("static/images")
 EXTS = (".jpg", ".jpeg", ".png", ".webp")
 
 
-def _find(name: str) -> Path | None:
+def _find(name: str) -> Path:
+    if re.fullmatch(r"[a-z0-9_]+", name) is None:
+        raise ValueError(f"Invalid image name: {name!r}")
     for ext in EXTS:
         p = IMG_DIR / f"{name}{ext}"
-        if p.exists():
+        if p.is_file():
             return p
-    return None
+    raise ValueError(f"Image not found: {name!r}")
 
 
 def _rgba(hex_color: str, alpha: float) -> str:
@@ -24,10 +27,8 @@ def _rgba(hex_color: str, alpha: float) -> str:
 
 
 def set_background(name: str, veil: float = 0.6, position: str = "center") -> None:
-    """Fond de page avec voile clair pour garder le texte lisible."""
+    """Set the page background using an existing validated image."""
     p = _find(name)
-    if p is None:
-        return  # image absente : la page reste utilisable
     v = _rgba(WHITE, veil)
     st.markdown(
         f"""<style>
@@ -41,7 +42,6 @@ def set_background(name: str, veil: float = 0.6, position: str = "center") -> No
 
 
 def show(name: str, **kwargs) -> None:
-    """Affiche une image (bandeau, illustration, logo) si elle existe."""
+    """Display an existing validated image."""
     p = _find(name)
-    if p is not None:
-        st.image(str(p), **kwargs)
+    st.image(str(p), **kwargs)
