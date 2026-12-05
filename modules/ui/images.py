@@ -8,6 +8,25 @@ from config.theme import WHITE
 
 IMG_DIR = Path("static/images")
 EXTS = (".jpg", ".jpeg", ".png", ".webp")
+BACKGROUND_POSITIONS = frozenset(
+    {
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "left top",
+        "left center",
+        "left bottom",
+        "right top",
+        "right center",
+        "right bottom",
+        "center top",
+        "center bottom",
+        "top center",
+        "bottom center",
+    }
+)
 
 
 def _find(name: str) -> Path:
@@ -29,6 +48,10 @@ def _rgba(hex_color: str, alpha: float) -> str:
 def set_background(name: str, veil: float = 0.6, position: str = "center") -> None:
     """Set the page background using an existing validated image."""
     p = _find(name)
+    if isinstance(veil, bool) or not isinstance(veil, (int, float)) or not 0 <= veil <= 1:
+        raise ValueError("Background veil must be between 0 and 1")
+    if not isinstance(position, str) or position not in BACKGROUND_POSITIONS:
+        raise ValueError("Invalid background position")
     v = _rgba(WHITE, veil)
     st.markdown(
         f"""<style>
